@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Bridge Your Future</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+     :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-bg: #0a0a0a;
+            --dark-card: #1a1a1a;
+            --dark-lighter: #2a2a2a;
+            --light-text: #ffffff;
+            --gray-text: #b0b0b0;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a, #2a2a2a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float 20s infinite linear;
+        }
+
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            top: 20%;
+            left: 10%;
+            animation-delay: -2s;
+        }
+
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-gradient);
+            top: 60%;
+            right: 20%;
+            animation-delay: -8s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--success-gradient);
+            bottom: 20%;
+            left: 30%;
+            animation-delay: -15s;
+        }
+
+        .shape-4 {
+            width: 40px;
+            height: 40px;
+            background: var(--warning-gradient);
+            top: 40%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        .shape-5 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            top: 70%;
+            right: 40%;
+            animation-delay: -12s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(0px) rotate(360deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: var(--light-text);
+            transform: translateY(-2px);
+        }
+
+        .login-btn, .register-btn {
+            background: var(--primary-gradient);
+            color: var(--light-text) !important;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .register-btn {
+            background: var(--secondary-gradient);
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .type-animation {
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: colorShift 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(60deg); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: var(--light-text);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--accent-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        .btn-pulse {
+            animation: btnPulse 2s infinite;
+        }
+
+        @keyframes btnPulse {
+            0% { box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4); }
+            50% { box-shadow: 0 15px 40px rgba(139, 92, 246, 0.8); }
+            100% { box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4); }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(26, 26, 26, 0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-graphic {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-hero-img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 3px solid;
+            border-image: var(--primary-gradient) 1;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 1rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .card-1 { top: 10%; left: -20%; animation-delay: 0s; }
+        .card-2 { top: 20%; right: -20%; animation-delay: -2s; }
+        .card-3 { bottom: 30%; left: -20%; animation-delay: -4s; }
+        .card-4 { bottom: 10%; right: -20%; animation-delay: -6s; }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(2deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
+            margin: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(26, 26, 26, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-item .stat-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray-text);
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-bar {
+            height: 8px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stat-progress {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: var(--progress);
+            transition: width 2s ease;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 10, 0.5);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            background: rgba(236, 72, 153, 0.2);
+            color: var(--accent-pink);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.3);
+            border-color: var(--accent-purple);
+        }
+
+        .feature-background {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-background img {
+            transform: scale(1.1);
+        }
+
+        .feature-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.8), rgba(236, 72, 153, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover .feature-background::after {
+            opacity: 1;
+        }
+
+        .feature-content {
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            top: -30px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .feature-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        .feature-content p {
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-stats span {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .feature-link {
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-link:hover {
+            gap: 1rem;
+            color: var(--accent-pink);
+        }
+
+        /* Individual sections for navigation */
+        .section {
+            padding: 5rem 0;
+            min-height: 100vh;
+        }
+
+        .events-section {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        .mentorship-section {
+            background: rgba(42, 42, 42, 0.5);
+        }
+
+        .games-section {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        .blog-section {
+            background: rgba(42, 42, 42, 0.5);
+        }
+
+        /* Registration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: rgba(26, 26, 26, 0.95);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: var(--gray-text);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-pink);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(42, 42, 42, 0.8);
+            color: var(--light-text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-gradient);
+            color: var(--light-text);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message {
+            background: rgba(245, 101, 101, 0.2);
+            border: 1px solid #f56565;
+            color: #f56565;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--light-text);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 3rem 0 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-purple);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            color: var(--gray-text);
+        }
+    /* Floating round chat button */
+    .chatbot-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    /* Chat box */
+    .chat-box {
+      position: fixed;
+      bottom: 85px;
+      right: 20px;
+      width: 300px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      overflow: hidden;
+      z-index: 1000;
+      color: black;
+    }
+    .chat-header {
+      background: black;
+      color: white;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .chat-body {
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      color: black;
+    }
+    .msg {
+      margin: 5px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      max-width: 85%;
+      word-wrap: break-word;
+      line-height: 1.3;
+      font-size: 13px;
+    }
+    .bot {
+      background: #eee;
+      color: #333;
+      margin-right: auto;
+    }
+    .user {
+      background: black;
+      color: white;
+      margin-left: auto;
+    }
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 6px;
+      border: none;
+      outline: none;
+      font-size: 13px;
+    }
+    .chat-input button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+  /* ===== TOPIC LIST STYLES ===== */
+  .course-list { margin-top:1rem; border-top:1px solid rgba(139,92,246,0.2); }
+  .course-item { border-bottom:1px solid rgba(139,92,246,0.15); }
+  .course-header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.75rem 0; cursor:pointer; user-select:none;
+    color:#ffffff; font-weight:500; font-size:0.95rem; transition:color 0.3s ease;
+  }
+  .course-header:hover { color:#8b5cf6; }
+  .course-arrow {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%;
+    background:rgba(139,92,246,0.2); color:#8b5cf6; font-size:0.7rem; flex-shrink:0;
+    transition:transform 0.3s ease, background 0.3s ease;
+  }
+  .insight-topic:hover .course-arrow { background:rgba(139,92,246,0.4); transform:translateX(4px); }
+  @keyframes insightFadeIn {
+    from { opacity:0; transform:scale(0.92) translateY(20px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+  }
+  #insightModalPoints li {
+    display:flex; align-items:flex-start; gap:0.6rem;
+    padding:0.45rem 0; color:#d0d0d0; font-size:0.9rem;
+    border-bottom:1px solid rgba(139,92,246,0.1);
+  }
+  #insightModalPoints li::before {
+    content:''; width:7px; height:7px; min-width:7px; border-radius:50%;
+    background:linear-gradient(135deg,#667eea,#764ba2); margin-top:6px;
+  }
+  /* ===== END TOPIC LIST STYLES ===== */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alumni Connect</h1>
+    <nav>
+      <a href="#mentors">Mentors</a>
+      <a href="#events">Events</a>
+      <a href="#profiles">Alumni Profiles</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span>Alumni Connect</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#events" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </a>
+                <a href="#mentorship" class="nav-link">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Mentorship</span>
+                </a>
+                <a href="#games" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Games</span>
+                </a>
+                <a href="#blog" class="nav-link">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+		<a href="HireAI (2).html" class="nav-link">
+    		    <span>HireAI</span>
+		</a>
+
+                <a href="#" class="nav-link login-btn" id="navLoginBtn" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </a>
+                <a href="#" class="nav-link register-btn" id="navRegisterBtn" onclick="openRegisterModal()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register</span>
+                </a>
+                <a href="#" class="nav-link" id="navLogoutBtn" onclick="handleLogout()" style="display:none; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff !important; font-weight:600; box-shadow:0 4px 15px rgba(239,68,68,0.3);">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span id="navUserName">Logout</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Trusted by 15,000+ Alumni</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Connect</span>
+                        <span class="type-animation">Learn</span>
+                        <span class="gradient-text">Grow</span>
+                    </h1>
+                    <p class="hero-subtitle">Bridge the gap between students and alumni. Build meaningful connections that last a lifetime and unlock endless opportunities.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary btn-pulse" onclick="openRegisterModal()">
+                            <i class="fas fa-rocket"></i>
+                            Join the Network
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=JpTDF4w-6Yc" class="btn btn-outline">
+                            <i class="fas fa-play"></i>
+                            Watch Demo
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <strong>15K+</strong>
+                                <span>Alumni</span>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="stat-info">
+                                <strong>500+</strong>
+                                <span>Mentors</span>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <strong>100+</strong>
+                                <span>Events</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-graphic">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=400&fit=crop&crop=faces&auto=format" alt="Alumni networking" class="main-hero-img">
+                        <div class="floating-card card-1">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>10K+ Alumni</h4>
+                                <p>Connected globally</p>
+                            </div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <div class="card-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Mentorship</h4>
+                                <p>Career guidance</p>
+                            </div>
+                        </div>
+                        <div class="floating-card card-3">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Events</h4>
+                                <p>Weekly networking</p>
+                            </div>
+                        </div>
+                        <div class="floating-card card-4">
+                            <div class="card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Success Stories</h4>
+                                <p>Real achievements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>                   
+    <!-- Interactive Features Section -->
+    <section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need to <span style="color:#8b5cf6">Connect</span></h2>
+      <p>Powerful features designed to connect students and alumni</p>
+    </div>
+
+    <!-- 🔥 FIXED PART STARTS HERE -->
+    <div class="features-grid">
+
+      <!-- Real-time Messaging (FIXED) -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=300&h=200&fit=crop&auto=format">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Real-time Messaging</h3>
+          <p>Connect instantly with alumni and students through our integrated messaging platform.</p>
+          <div class="feature-stats">
+            <span><i class="fas fa-bolt"></i> Instant</span>
+            <span><i class="fas fa-shield-alt"></i> Secure</span>
+          </div>
+          <a href="#" class="feature-link">
+            Start Chatting <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Alumni Blog -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-blog"></i>
+          </div>
+          <h3>Alumni Blog</h3>
+          <p>Read and share inspiring alumni success stories.</p>
+          <a href="#" class="feature-link">
+            Read Stories <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Smart Search -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Smart Search</h3>
+          <p>Find alumni by company, domain, or graduation year.</p>
+          <a href="#" class="feature-link">
+            Search Alumni <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <!-- 🔥 FIXED PART ENDS HERE -->
+
+  </div>
+</section>    
+
+    <!-- Events Section -->
+    <section id="events" class="section events-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <h2>Upcoming <span class="gradient-text">Events</span></h2>
+                <p>Connect, learn, and grow through our exclusive alumni events and networking sessions</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=300&h=200&fit=crop&auto=format" alt="Networking Event">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Tech Networking Night</h3>
+                        <p>Join fellow tech alumni for an evening of networking, knowledge sharing, and career opportunities.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-calendar"></i> Dec 20, 2024</span>
+                            <span><i class="fas fa-clock"></i> 6:00 PM</span>
+                        </div>
+                        <a href="#" class="feature-link">
+                            Register Now 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=300&h=200&fit=crop&auto=format" alt="Workshop">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Leadership Workshop</h3>
+                        <p>Develop your leadership skills with industry experts and experienced alumni mentors.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-calendar"></i> Dec 22, 2024</span>
+                            <span><i class="fas fa-users"></i> 30 Spots</span>
+                        </div>
+                        <a href="#" class="feature-link">
+                            Join Workshop 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=300&h=200&fit=crop&auto=format" alt="Panel Discussion">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3>Alumni Success Panel</h3>
+                        <p>Hear inspiring stories from successful alumni across various industries and career paths.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-calendar"></i> Dec 25, 2024</span>
+                            <span><i class="fas fa-video"></i> Virtual</span>
+                        </div>
+                        <a href="#" class="feature-link">
+                            Watch Live 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentorship Section -->
+    <section id="mentorship" class="section mentorship-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Mentorship</span>
+                </div>
+                <h2>Find Your <span class="gradient-text">Mentor</span></h2>
+                <p>Connect with experienced alumni who can guide your career journey and provide valuable insights</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop&auto=format" alt="Career Guidance">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3>Career Guidance</h3>
+                        <p>Get personalized career advice and direction from industry professionals in your field.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-users"></i> 200+ Mentors</span>
+                            <span><i class="fas fa-star"></i> 4.9/5 Rating</span>
+                        </div>
+                        <div class="course-list" id="mentorTopics" style="display:none;">
+                          <div class="course-item insight-topic" onclick="showInsightModal('mentor_sundar')">
+                            <div class="course-header"><span>👨‍💼 Sundar Pichai — CEO, Google</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('mentor_satya')">
+                            <div class="course-header"><span>👨‍💻 Satya Nadella — CEO, Microsoft</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('mentor_jensen')">
+                            <div class="course-header"><span>🖥️ Jensen Huang — CEO, NVIDIA</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('mentor_sam')">
+                            <div class="course-header"><span>🤖 Sam Altman — CEO, OpenAI</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                        </div>
+                        <a href="#" class="feature-link" style="margin-top:1rem;" onclick="toggleMentors(event)">
+                            Find Mentor 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=300&h=200&fit=crop&auto=format" alt="Skill Development">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Skill Development</h3>
+                        <p>Enhance your technical and soft skills with guidance from experienced professionals.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-certificate"></i> Certified</span>
+                            <span><i class="fas fa-clock"></i> Flexible</span>
+                        </div>
+                        <div class="course-list" id="skillDevTopics" style="display:none;">
+                          <div class="course-item insight-topic" onclick="showInsightModal('communication')">
+                            <div class="course-header"><span>🗣️ Communication Skills</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('leadership')">
+                            <div class="course-header"><span>🧠 Leadership & Teamwork</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('timemanagement')">
+                            <div class="course-header"><span>⏱️ Time Management</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('problemsolving')">
+                            <div class="course-header"><span>🔍 Problem Solving</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                        </div>
+                        <a href="#" class="feature-link" style="margin-top:1rem;" onclick="toggleSkillDev(event)">
+                            Start Learning 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=300&h=200&fit=crop&auto=format" alt="Industry Insights">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Industry Insights</h3>
+                        <p>Stay updated with the latest industry trends and opportunities through mentor connections.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-globe"></i> Global</span>
+                            <span><i class="fas fa-trending-up"></i> Current</span>
+                        </div>
+                        <div class="course-list" id="industryInsightsCourses" style="display:none;">
+                          <div class="course-item insight-topic" onclick="showInsightModal('tech')">
+                            <div class="course-header"><span>🚀 Tech Industry Trends</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('career')">
+                            <div class="course-header"><span>💼 Career Pathways</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('global')">
+                            <div class="course-header"><span>🌐 Global Market Insights</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                        </div>
+                        <a href="#" class="feature-link" style="margin-top:1rem;" onclick="toggleInsights(event)">
+                            Get Insights 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Games Section -->
+<section id="games" class="section games-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">
+        <i class="fas fa-gamepad"></i>
+        <span>Games</span>
+      </div>
+      <h2>Interactive <span class="gradient-text">Games</span></h2>
+      <p>Break the ice and have fun with fellow alumni and students through engaging games and challenges</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Quiz Card -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=300&h=200&fit=crop&auto=format" alt="Quiz Challenge">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Knowledge Quiz</h3>
+          <p>Test your knowledge and compete with other alumni in fun, educational quiz challenges.</p>
+          <div class="feature-stats">
+            <span><i class="fas fa-trophy"></i> Weekly Prizes</span>
+            <span><i class="fas fa-users"></i> 1000+ Players</span>
+          </div>
+          <a href="file:///D:/Praveen/Desktop/Alumni%20connect/quizz.html">
+            Start Quiz 
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bingo Card -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=300&h=200&fit=crop&auto=format" alt="Networking Game">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-puzzle-piece"></i>
+          </div>
+          <h3>Networking Bingo</h3>
+          <p>Make new connections through our fun networking bingo game at events and online.</p>
+          <div class="feature-stats">
+            <span><i class="fas fa-handshake"></i> Social</span>
+            <span><i class="fas fa-gift"></i> Rewards</span>
+          </div>
+          <a href="file:///D:/Praveen/Desktop/Alumni%20connect/bingo.html" class="feature-link">
+            Play Bingo 
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Code Surgeon Card -->
+      <div class="feature-card">
+        <div class="feature-background">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Career Challenge">
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <h3>Code Surgeon</h3>
+          <p>Cut out the bugs, stitch up the code.</p>
+          <div class="feature-stats">
+            <span><i class="fas fa-rocket"></i> Monthly</span>
+            <span><i class="fas fa-briefcase"></i> Job Ops</span>
+          </div>
+          <a href="file:///D:/Praveen/Desktop/Alumni%20connect/Code%20surgen.html" class="feature-link">
+            Begin Surgery 🩺 
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bingo Modal -->
+<div id="bingoModal" class="bingo-modal">
+  <div class="bingo-content">
+    <span class="close" onclick="closeBingo()">&times;</span>
+    <div class="container">
+      <h1>🎉 Bingo Game - Alumni Connect 🎓</h1>
+      <div id="bingoProgress">BINGO: </div>
+      <div class="bingo-board" id="board"></div>
+      <button onclick="generateBoard()">New Board</button>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <!-- Floating chat button -->
+  <button class="chatbot-btn" onclick="toggleChat()">💬</button>
+
+  <!-- Chatbox -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      Alumni Bot
+      <span style="cursor:pointer;" onclick="toggleChat()">✖</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">Hey! 👋 Ask me about mentors, events, or alumni profiles.</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type a question..." onkeydown="if(event.key==='Enter'){sendMessage();}" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+ <!-- Blog Section -->
+    <section id="blog" class="section blog-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </div>
+                <h2>Alumni <span class="gradient-text">Stories</span></h2>
+                <p>Read inspiring success stories and share your own journey with the alumni community</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68e2c6b7d3?w=300&h=200&fit=crop&auto=format" alt="Success Story">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Success Stories</h3>
+                        <p>Read amazing stories of alumni who have made significant impacts in their respective fields.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-book"></i> 500+ Stories</span>
+                            <span><i class="fas fa-heart"></i> Inspiring</span>
+                        </div>
+                        <div class="course-list" id="alumniStoryList" style="display:none;">
+                          <div class="course-item insight-topic" onclick="showInsightModal('story_keerthi')">
+                            <div class="course-header"><span>🎓 Keerthi Pratheep — Alumni 2008</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('story_anupriya')">
+                            <div class="course-header"><span>🎓 Anupriya S — Alumni 2012</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('story_thrisha')">
+                            <div class="course-header"><span>🎓 Thrisha Janarthanam — Alumni 2019</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('story_dharshini')">
+                            <div class="course-header"><span>🎓 Dharshini T — Alumni 2023</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('story_ramya')">
+                            <div class="course-header"><span>🎓 Ramya Ramakrishnan — Alumni 2025</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                        </div>
+                        <a href="#" class="feature-link" style="margin-top:1rem;" onclick="toggleAlumniStories(event)">
+                            Read Stories 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?w=300&h=200&fit=crop&auto=format" alt="Career Tips">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Career Tips</h3>
+                        <p>Get practical career advice and tips from experienced alumni across various industries.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-tips"></i> Weekly Tips</span>
+                            <span><i class="fas fa-trending-up"></i> Practical</span>
+                        </div>
+                        <div class="course-list" id="careerTipsList" style="display:none;">
+                          <div class="course-item insight-topic" onclick="showInsightModal('tip_keerthi')">
+                            <div class="course-header"><span>💡 Keerthi Pratheep — Alumni 2008</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('tip_anupriya')">
+                            <div class="course-header"><span>💡 Anupriya S — Alumni 2012</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('tip_thrisha')">
+                            <div class="course-header"><span>💡 Thrisha Janarthanam — Alumni 2019</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('tip_dharshini')">
+                            <div class="course-header"><span>💡 Dharshini T — Alumni 2023</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                          <div class="course-item insight-topic" onclick="showInsightModal('tip_ramya')">
+                            <div class="course-header"><span>💡 Ramya Ramakrishnan — Alumni 2025</span><span class="course-arrow"><i class="fas fa-chevron-right"></i></span></div>
+                          </div>
+                        </div>
+                        <a href="#" class="feature-link" style="margin-top:1rem;" onclick="toggleCareerTips(event)">
+                            Get Tips 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-background">
+                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=300&h=200&fit=crop&auto=format" alt="Share Story">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <h3>Share Your Story</h3>
+                        <p>Inspire others by sharing your own journey, challenges overcome, and achievements unlocked.</p>
+                        <div class="feature-stats">
+                            <span><i class="fas fa-users"></i> Community</span>
+                            <span><i class="fas fa-share"></i> Impact</span>
+                        </div>
+                        <a href="#" class="feature-link">
+                            Write Story 
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                
+<style>
+  .bingo-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+  }
+
+  .bingo-content {
+    background-color: #1f1f1f;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+    color: #fff;
+    animation: fadeIn 0.4s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9);}
+    to { opacity: 1; transform: scale(1);}
+  }
+
+  .close {
+    color: #aaa;
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close:hover {
+    color: #fff;
+  }
+
+  .bingo-board {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .cell {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border: 2px solid #aaa;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s;
+  }
+
+  .cell:hover {
+    background-color: #555;
+  }
+
+  .marked {
+    background-color: #90ee90;
+    color: #000;
+  }
+
+  .free {
+    background-color: #ffeb3b;
+    color: #000;
+  }
+</style>
+
+<!-- Script -->
+<script>
+  const board = document.getElementById('board');
+  const bingoProgress = document.getElementById('bingoProgress');
+  const modal = document.getElementById('bingoModal');
+  let cells = [];
+  let completedLines = new Set();
+  let bingoLetters = '';
+
+  function openBingo() {
+    modal.style.display = 'block';
+    generateBoard();
+  }
+
+  function closeBingo() {
+    modal.style.display = 'none';
+  }
+
+  window.onclick = function(event) {
+    if (event.target === modal) {
+      closeBingo();
+    }
+    var insightModal = document.getElementById('insightModal');
+    if (event.target === insightModal) {
+      insightModal.style.display = 'none';
+    }
+  };
+
+  function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+
+  function generateBoard() {
+    board.innerHTML = '';
+    cells = [];
+    completedLines.clear?.();
+    bingoLetters = '';
+    bingoProgress.textContent = 'BINGO: ';
+
+    const starts = [1, 26, 51, 76];
+    const start = starts[Math.floor(Math.random() * starts.length)];
+    const range = Array.from({ length: 24 }, (_, i) => start + i);
+    shuffle(range);
+
+    for (let i = 0; i < 25; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+
+      if (i === 12) {
+        cell.textContent = 'FREE';
+        cell.classList.add('marked', 'free');
+      } else {
+        const val = range[i < 12 ? i : i - 1];
+        cell.textContent = val;
+        cell.addEventListener('click', () => {
+          cell.classList.toggle('marked');
+          checkBingo();
+        });
+      }
+
+      cells.push(cell);
+      board.appendChild(cell);
+    }
+  }
+
+ function checkBingo() {
+  const lines = [
+    [0,1,2,3,4], [5,6,7,8,9], [10,11,12,13,14], [15,16,17,18,19], [20,21,22,23,24], // rows
+    [0,5,10,15,20], [1,6,11,16,21], [2,7,12,17,22], [3,8,13,18,23], [4,9,14,19,24], // cols
+    [0,6,12,18,24], [4,8,12,16,20] // diagonals
+  ];
+
+  lines.forEach((line, index) => {
+    if (line.every(i => cells[i].classList.contains('marked'))) {
+      if (!completedLines.has(index)) {
+        completedLines.add(index);
+
+        console.log("Bingo! Line completed:", line);
+
+      }
+    }
+  });
+}
+
+</script>
+<script>
+
+
+    function toggleChat() {
+      const box = document.getElementById("chatBox");
+      box.style.display = (box.style.display === "flex") ? "none" : "flex";
+      if (box.style.display === "flex") {
+        box.style.flexDirection = "column";
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      input.value = "";
+      setTimeout(() => {
+        const reply = botReply(text);
+        appendMessage(reply, "bot");
+      }, 400);
+    }
+
+    function appendMessage(msg, sender) {
+      const body = document.getElementById("chatBody");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = msg;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function botReply(userText) {
+      const t = userText.toLowerCase();
+      if (t.includes("mentor")) return "You can explore mentors by domain in Alumni → Mentors.";
+      if (t.includes("event")) return "Next events 👉 Alumni Mixer (Sep 14), Resume Clinic (Sep 20).";
+      if (t.includes("alumni") || t.includes("profile")) return "Give me a name or batch year to search alumni.";
+      if (t.includes("hi") || t.includes("hello")) return "Hello! I’m your Alumni buddy 🤝";
+      return "I only know about mentors, events, and alumni profiles for now. 🙌";
+    }
+  </script>
+
+<!-- ===== Alumni Connect Backend Integration ===== -->
+<!-- Login & Register Modals -->
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeRegisterModal()">&times;</span>
+    <h2>Register</h2>
+    <form onsubmit="event.preventDefault(); handleRegister();">
+      <div class="form-group"><label>Name</label><input type="text" id="regName" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="regRole">
+          <option value="student">Student</option>
+          <option value="alumnus">Alumnus</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+  </div>
+</div>
+
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeLoginModal()">&times;</span>
+    <h2>Login</h2>
+    <form onsubmit="event.preventDefault(); handleLogin();">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required></div>
+      <button type="submit" class="submit-btn">Login</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ===== DUMMY USER DATABASE =====
+var dummyUsers = {
+  // ALUMNI
+  "thrishajanarthanam@gmail.com":  { name:"Thrisha Janarthanam",  password:"Thrisha Janarthanam",  role:"alumnus", batch:"2019" },
+  "keerthipratheep@gmail.com":     { name:"Keerthi Pratheep",     password:"Keerthi Pratheep",     role:"alumnus", batch:"2008" },
+  "dharshint@gmail.com":           { name:"Dharshini T",          password:"Dharshini T",          role:"alumnus", batch:"2023" },
+  "ramyaramakrishnan@gmail.com":   { name:"Ramya Ramakrishnan",   password:"Ramya Ramakrishnan",   role:"alumnus", batch:"2025" },
+  "anupriyAs@gmail.com":           { name:"Anupriya S",           password:"Anupriya S",           role:"alumnus", batch:"2012" },
+  // STUDENTS
+  "vetri@gmail.com":    { name:"Vetri",    password:"Vetri",    role:"student" },
+  "teena@gmail.com":    { name:"Teena",    password:"Teena",    role:"student" },
+  "aashika@gmail.com":  { name:"Aashika",  password:"Aashika",  role:"student" },
+  "nandhini@gmail.com": { name:"Nandhini", password:"Nandhini", role:"student" },
+  "akash@gmail.com":    { name:"Akash",    password:"Akash",    role:"student" }
+};
+
+// ===== MODAL HELPERS =====
+function openRegisterModal(){ document.getElementById("registerModal").style.display="block"; }
+function closeRegisterModal(){ document.getElementById("registerModal").style.display="none"; clearRegForm(); }
+function openLoginModal(){ document.getElementById("loginModal").style.display="block"; }
+function closeLoginModal(){ document.getElementById("loginModal").style.display="none"; clearLoginForm(); }
+
+function clearRegForm(){
+  document.getElementById("regName").value="";
+  document.getElementById("regEmail").value="";
+  document.getElementById("regPassword").value="";
+}
+function clearLoginForm(){
+  document.getElementById("loginEmail").value="";
+  document.getElementById("loginPassword").value="";
+}
+
+// ===== SUCCESS POPUP =====
+function showSuccessPopup(title, message, emoji) {
+  document.getElementById("successEmoji").textContent = emoji;
+  document.getElementById("successTitle").textContent = title;
+  document.getElementById("successMsg").textContent = message;
+  document.getElementById("successPopup").style.display = "flex";
+  setTimeout(function(){ document.getElementById("successPopup").style.display = "none"; }, 3000);
+}
+
+// ===== NAVBAR STATE =====
+function updateNavbar(user) {
+  if (user) {
+    document.getElementById("navLoginBtn").style.display = "none";
+    document.getElementById("navRegisterBtn").style.display = "none";
+    document.getElementById("navLogoutBtn").style.display = "flex";
+    document.getElementById("navUserName").textContent = "Hi, " + user.name.split(" ")[0] + " | Logout";
+  } else {
+    document.getElementById("navLoginBtn").style.display = "flex";
+    document.getElementById("navRegisterBtn").style.display = "flex";
+    document.getElementById("navLogoutBtn").style.display = "none";
+  }
+}
+
+// ===== REGISTER =====
+function handleRegister(){
+  var name = document.getElementById("regName").value.trim();
+  var email = document.getElementById("regEmail").value.trim().toLowerCase();
+  var password = document.getElementById("regPassword").value;
+  var role = document.getElementById("regRole").value;
+
+  if (!name || !email || !password) { showSuccessPopup("Missing Fields", "Please fill in all fields.", "⚠️"); return; }
+
+  // Check if already exists
+  if (dummyUsers[email]) {
+    showSuccessPopup("Already Registered", "This email is already registered. Please login.", "⚠️"); return;
+  }
+
+  // Check if matches pre-loaded dummy user credentials
+  var matched = null;
+  Object.keys(dummyUsers).forEach(function(k) {
+    if (k === email) matched = dummyUsers[k];
+  });
+
+  // Add new user to dummy db
+  dummyUsers[email] = { name: name, password: password, role: role };
+  localStorage.setItem("ac_user", JSON.stringify({ name: name, email: email, role: role }));
+  closeRegisterModal();
+  updateNavbar({ name: name });
+  showSuccessPopup("Registration Successful! 🎉", "Welcome to Alumni Connect, " + name + "! You are now registered as " + role + ".", "✅");
+}
+
+// ===== LOGIN =====
+function handleLogin(){
+  var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  var password = document.getElementById("loginPassword").value;
+
+  var user = dummyUsers[email];
+  if (!user) { showSuccessPopup("Not Found", "No account found with this email. Please register first.", "❌"); return; }
+  if (user.password !== password) { showSuccessPopup("Wrong Password", "Incorrect password. Hint: password is your name!", "❌"); return; }
+
+  localStorage.setItem("ac_user", JSON.stringify({ name: user.name, email: email, role: user.role }));
+  closeLoginModal();
+  updateNavbar(user);
+  var roleLabel = user.role === "alumnus" ? "Alumni" : "Student";
+  showSuccessPopup("Login Successful!", "Welcome back, " + user.name + "! Logged in as " + roleLabel + ".", "👋");
+}
+
+// ===== LOGOUT =====
+function handleLogout(){
+  localStorage.removeItem("ac_user");
+  updateNavbar(null);
+  showSuccessPopup("Logged Out", "You have been logged out successfully. See you soon!", "👋");
+}
+
+// ===== ON PAGE LOAD — restore session =====
+(function(){
+  var stored = localStorage.getItem("ac_user");
+  if (stored) { try { updateNavbar(JSON.parse(stored)); } catch(e){} }
+})();
+</script>
+
+<!-- ===== SUCCESS POPUP ===== -->
+<div id="successPopup" style="display:none; position:fixed; z-index:5000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); backdrop-filter:blur(6px); align-items:center; justify-content:center;">
+  <div style="background:linear-gradient(135deg,#1a1a1a,#2a2a2a); border:1px solid rgba(139,92,246,0.4); border-radius:20px; padding:2.5rem 2rem; text-align:center; max-width:360px; width:90%; box-shadow:0 25px 60px rgba(139,92,246,0.3); animation:insightFadeIn 0.3s ease;">
+    <div id="successEmoji" style="font-size:3rem; margin-bottom:0.8rem;"></div>
+    <h3 id="successTitle" style="color:#fff; font-size:1.3rem; font-weight:700; margin-bottom:0.6rem;"></h3>
+    <p id="successMsg" style="color:#b0b0b0; font-size:0.9rem; line-height:1.5;"></p>
+  </div>
+</div>
+<!-- ===== END SUCCESS POPUP ===== -->
+
+<!-- ===== INSIGHT MODAL ===== -->
+<div id="insightModal" style="display:none;position:fixed;z-index:3000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);">
+  <div id="insightModalBox" style="background:linear-gradient(135deg,#1a1a1a,#2a2a2a);margin:6% auto;padding:2.5rem;border-radius:20px;width:90%;max-width:520px;border:1px solid rgba(139,92,246,0.4);box-shadow:0 25px 60px rgba(139,92,246,0.25);position:relative;animation:insightFadeIn 0.3s ease;max-height:82vh;overflow-y:auto;">
+    <span onclick="closeInsightModal()" style="position:absolute;top:1rem;right:1.2rem;font-size:1.8rem;color:#b0b0b0;cursor:pointer;line-height:1;" onmouseover="this.style.color='#ec4899'" onmouseout="this.style.color='#b0b0b0'">&times;</span>
+    <div id="insightModalIcon" style="font-size:2.5rem;margin-bottom:0.8rem;"></div>
+    <h3 id="insightModalTitle" style="font-size:1.4rem;font-weight:700;margin-bottom:1rem;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></h3>
+    <p id="insightModalDesc" style="color:#b0b0b0;line-height:1.75;font-size:0.95rem;margin-bottom:1.5rem;"></p>
+    <ul id="insightModalPoints" style="list-style:none;padding:0;margin:0;"></ul>
+  </div>
+</div>
+
+<script>
+  /* ===== TOGGLE FUNCTIONS ===== */
+  function toggleMentors(e) {
+    e.preventDefault();
+    var b = document.getElementById('mentorTopics');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+  }
+  function toggleSkillDev(e) {
+    e.preventDefault();
+    var b = document.getElementById('skillDevTopics');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+  }
+  function toggleInsights(e) {
+    e.preventDefault();
+    var b = document.getElementById('industryInsightsCourses');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+  }
+
+  /* ===== ALL DATA ===== */
+  var insightData = {
+    /* --- MENTORS --- */
+    mentor_sundar: {
+      icon: '👨‍💼',
+      title: 'Sundar Pichai — CEO, Google',
+      desc: 'Sundar Pichai grew up in Chennai, India, and rose through Google to become its CEO. Known for his calm leadership and deep technical roots, he transformed Google into an AI-first company. His journey is a masterclass in patience, focus, and curiosity.',
+      points: [
+        'Stay Curious: Sundar credits his success to always wanting to understand how things work — read widely, ask questions, and never stop learning even at the top.',
+        'Empathy in Leadership: He believes the best leaders listen more than they speak — understanding people\'s needs builds trust and leads to stronger, more loyal teams.',
+        'Long-term Thinking: Don\'t just chase short-term wins. Sundar consistently bets on technologies years before they become mainstream — AI, cloud, and Chrome are prime examples.',
+        'His #1 Advice: "The clearer you are about what you want and why you want it, the more likely you are to get it. Clarity of purpose drives everything."'
+      ]
+    },
+    mentor_satya: {
+      icon: '👨‍💻',
+      title: 'Satya Nadella — CEO, Microsoft',
+      desc: 'Satya Nadella transformed Microsoft from a stagnating software giant into a cloud and AI powerhouse. His philosophy of "growth mindset" became the cultural foundation that turned around an entire $3 trillion company.',
+      points: [
+        'Growth Mindset: Satya replaced Microsoft\'s culture of "know-it-alls" with "learn-it-alls" — the belief that ability is not fixed, but grown through effort and persistence.',
+        'Cloud-first Vision: He bet the entire company on Azure before the market was ready. Courage to commit early to a vision — even against internal resistance — is what leadership demands.',
+        'Partnerships over Competition: Under Satya, Microsoft partnered with former rivals including Linux and OpenAI. Ego-driven competition loses to partnership-driven growth every time.',
+        'His #1 Advice: "Don\'t be a people pleaser — be a people grower. Your job is to create more leaders, not more followers around you."'
+      ]
+    },
+    mentor_jensen: {
+      icon: '🖥️',
+      title: 'Jensen Huang — CEO, NVIDIA',
+      desc: 'Jensen Huang co-founded NVIDIA in 1993 and turned it into the world\'s most valuable semiconductor company by betting on GPUs for AI decades before others saw the opportunity. He is known for his relentless work ethic and visionary thinking.',
+      points: [
+        'Embrace Pain as a Signal: Jensen says struggle is what forces growth, resilience, and deep problem solving — discomfort means you are growing.',
+        'Bet on Platforms, Not Products: NVIDIA\'s CUDA platform — released years before AI took off — is what made their dominance possible. Build infrastructure others depend on.',
+        'Speed of Execution: Jensen\'s teams operate with urgency. Companies that move faster learn faster than competitors, creating an insurmountable edge over time.',
+        'His #1 Advice: "Don\'t run away from hard work. Run toward it. The people willing to do what others won\'t are the ones who end up where others can\'t."'
+      ]
+    },
+    mentor_sam: {
+      icon: '🤖',
+      title: 'Sam Altman — CEO, OpenAI',
+      desc: 'Sam Altman led Y Combinator before taking OpenAI from a research lab to the fastest-growing consumer product in history with ChatGPT. He is one of the most influential voices on AI safety, startup investing, and the future of human civilisation.',
+      points: [
+        'Compounding is Everything: Focus on things that compound — relationships, reputation, knowledge, and code. Small daily improvements create enormous long-term advantages.',
+        'Hire Missionaries, Not Mercenaries: The best teams are built by people who believe deeply in the mission — those motivated only by salary leave the moment things get hard.',
+        'Think About What Could Go Right: Most people obsess over risks. Sam says the biggest mistakes in his career were being too conservative — not too bold — when opportunity was clear.',
+        'His #1 Advice: "Work on something you find genuinely interesting. Mediocre work done with passion will always beat brilliant work done with indifference."'
+      ]
+    },
+    /* --- SOFT SKILLS --- */
+    communication: {
+      icon: '🗣️',
+      title: 'Communication Skills',
+      desc: 'Strong communication is the foundation of every successful career. Whether you are presenting ideas, writing emails, or navigating difficult conversations, clarity and confidence define how others perceive your competence.',
+      points: [
+        'Public Speaking: Practising structured speaking — even in small groups — builds the confidence needed for client presentations, team meetings, and interviews.',
+        'Active Listening: Truly hearing what others say, not just waiting for your turn to speak, builds trust and leads to better collaboration and fewer misunderstandings.',
+        'Written Communication: Clear, concise writing in emails, reports, and messages signals professionalism — poor writing creates friction and slows teams down.',
+        'Non-verbal Cues: Body language, eye contact, and tone carry as much weight as words — mastering these makes your communication far more impactful.'
+      ]
+    },
+    leadership: {
+      icon: '🧠',
+      title: 'Leadership & Teamwork',
+      desc: 'Leadership is not about a title — it is about influence, accountability, and lifting others up. Great teams are built by people who lead by example, communicate expectations clearly, and create space for everyone to contribute.',
+      points: [
+        'Emotional Intelligence (EQ): Self-awareness and empathy are the top traits that separate good managers from great leaders — they drive better team morale and outcomes.',
+        'Conflict Resolution: Addressing disagreements quickly and constructively prevents small issues from becoming major blockers in projects and relationships.',
+        'Delegation: Knowing what to delegate and to whom is a critical leadership skill — it frees you to focus on high-impact work while developing your team.',
+        'Collaborative Mindset: The best outcomes come from diverse input — leaders who create psychologically safe environments get more ideas and stronger execution.'
+      ]
+    },
+    timemanagement: {
+      icon: '⏱️',
+      title: 'Time Management',
+      desc: 'Time is your most finite resource. High performers do not work more hours — they work smarter by ruthlessly prioritising, eliminating distractions, and protecting their deep work time.',
+      points: [
+        'Prioritisation Frameworks: Techniques like the Eisenhower Matrix help you distinguish between what is urgent vs. important, so you spend energy where it matters most.',
+        'Time Blocking: Scheduling dedicated focus blocks for deep work prevents context switching and dramatically increases output quality and speed.',
+        'Saying No: One of the most powerful time management skills — learning to decline low-value tasks and meetings protects your bandwidth for real priorities.',
+        'Review & Reflect: Weekly reviews of what got done, what slipped, and why help you continuously improve your planning and execution over time.'
+      ]
+    },
+    problemsolving: {
+      icon: '🔍',
+      title: 'Problem Solving',
+      desc: 'The ability to break down complex problems, think critically, and arrive at practical solutions is what makes professionals invaluable. It is a skill that can be deliberately trained and consistently improved.',
+      points: [
+        'First Principles Thinking: Break problems down to their core components and reason up from there — this unlocks truly creative answers instead of copying existing solutions.',
+        'Root Cause Analysis: Tools like the "5 Whys" help you move past symptoms to understand the actual cause, preventing the same issues from recurring.',
+        'Structured Decision Making: Using frameworks like pros/cons analysis or SWOT helps you make confident choices under uncertainty and time pressure.',
+        'Iterative Approach: Great problem solvers test small solutions, learn fast from feedback, and adapt — rather than waiting for a perfect plan before acting.'
+      ]
+    },
+    /* --- INDUSTRY INSIGHTS --- */
+    tech: {
+      icon: '🚀',
+      title: 'Tech Industry Trends',
+      desc: 'The technology landscape is evolving at an unprecedented pace. Staying ahead means understanding the forces reshaping industries — from AI disrupting workflows to cloud infrastructure becoming the backbone of every business.',
+      points: [
+        'AI & Machine Learning are automating tasks across every sector, creating new roles in prompt engineering, AI ethics, and model deployment.',
+        'Cloud Computing is now the default — multi-cloud and serverless architectures dominate enterprise strategies in 2025.',
+        'DevOps & Platform Engineering are merging, with internal developer platforms (IDPs) becoming the standard in large tech organisations.',
+        'Cybersecurity demand is surging — zero-trust architecture and AI-powered threat detection are the new baseline for every company.'
+      ]
+    },
+    career: {
+      icon: '💼',
+      title: 'Career Pathways',
+      desc: 'Your career is no longer a straight ladder — it is a jungle gym of opportunities. Alumni who thrive are those who combine technical skills with adaptability, strong networks, and a clear sense of where they want to go.',
+      points: [
+        'Product Management is one of the fastest-growing roles — it bridges tech and business, requiring both analytical and communication skills.',
+        'Data Science remains in high demand but is maturing — specialisation in ML Ops, analytics engineering, or AI safety sets candidates apart.',
+        'Startup vs Corporate: Startups offer speed and ownership; corporates offer resources and stability. Many successful alumni do both across their careers.',
+        'Freelancing & Consulting are booming — platforms and remote work have made building an independent career more viable than ever.'
+      ]
+    },
+    global: {
+      icon: '🌐',
+      title: 'Global Market Insights',
+      desc: 'The global job market has fundamentally shifted. Borders matter less, talent is sourced globally, and understanding international opportunities can give you a decisive edge in your career.',
+      points: [
+        'Remote Work is permanent for most knowledge workers — top companies now hire globally, opening roles to candidates regardless of location.',
+        'Top Hiring Markets in 2025 include the USA, Canada, Germany, Singapore, and UAE — all actively seeking skilled tech and business professionals.',
+        'Cross-border Opportunities are growing — international experience, even remote, is increasingly valued by recruiters and fast-tracks senior roles.',
+        'Salary Benchmarking: Global salary data shows 30–70% variance for the same role across regions — knowing market rates is critical when negotiating.'
+      ]
+    }
+  };
+
+  /* ===== MODAL FUNCTIONS ===== */
+  function showInsightModal(key) {
+    var d = insightData[key];
+    if (!d) return;
+    document.getElementById('insightModalIcon').textContent = d.icon;
+    document.getElementById('insightModalTitle').textContent = d.title;
+    document.getElementById('insightModalDesc').textContent = d.desc;
+    var ul = document.getElementById('insightModalPoints');
+    ul.innerHTML = '';
+    d.points.forEach(function(p) {
+      var li = document.createElement('li');
+      li.textContent = p;
+      ul.appendChild(li);
+    });
+    document.getElementById('insightModal').style.display = 'block';
+  }
+
+  function closeInsightModal() {
+    document.getElementById('insightModal').style.display = 'none';
+  }
+</script>
+<!-- ===== END INSIGHT MODAL ===== -->
+<!-- ===== ALUMNI STORIES ===== -->
+<script>
+  function toggleAlumniStories(e) {
+    e.preventDefault();
+    var b = document.getElementById('alumniStoryList');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+  }
+
+  /* Add story data into insightData */
+  insightData.story_thrisha = {
+    icon: '🌟',
+    title: 'Thrisha Janarthanam — Alumni 2019',
+    desc: 'Thrisha graduated in 2019 with a degree in Computer Science and joined a mid-sized IT firm as a junior developer. Within three years, she had climbed to a senior engineer role and is now leading a team of 12 at a Bangalore-based product startup.',
+    points: [
+      'From Zero to Lead: Thrisha had no internship experience when she graduated — she built her portfolio through open-source contributions and landed her first job purely on GitHub activity.',
+      'Key Turning Point: She took on a high-visibility bug fix that saved her company 3 hours of downtime — that single moment of ownership changed how leadership saw her.',
+      'Advice to Juniors: "Do not wait to be assigned important work. Volunteer for the hard problems nobody wants. That is where growth happens fastest."',
+      'Where She Is Now: Senior Engineer at a Series B startup, mentoring 5 junior developers, and pursuing her passion for AI-powered accessibility tools on weekends.'
+    ]
+  };
+
+  insightData.story_keerthi = {
+    icon: '🌟',
+    title: 'Keerthi Pratheep — Alumni 2008',
+    desc: 'Keerthi was part of the very first generation of alumni from this network. She graduated in 2008 — right into the global financial crisis — and navigated one of the toughest job markets in decades to build a remarkable career in product and strategy.',
+    points: [
+      'Starting in a Recession: Keerthi could not find a tech job in 2008, so she joined a small NGO managing their digital operations — and discovered her love for product thinking.',
+      'Career Pivot: After 4 years in the non-profit sector, she transitioned into product management at a fintech company, leveraging her unique mix of empathy and technical skills.',
+      'Advice to Alumni: "Your first job does not define you. What you learn, the habits you build, and the people you help — those define your career arc over 15 years."',
+      'Where She Is Now: VP of Product at a leading fintech unicorn, speaker at national product conferences, and an active angel investor supporting women-led startups.'
+    ]
+  };
+
+  insightData.story_dharshini = {
+    icon: '🌟',
+    title: 'Dharshini T — Alumni 2023',
+    desc: 'Dharshini is one of the newest alumni in this network, graduating in 2023. Despite being just two years into her career, her story is already inspiring — she went from placement struggles to a full-time role at a top MNC in under 6 months.',
+    points: [
+      'Placement Pressure: Dharshini faced 14 rejections during campus placements. Instead of giving up, she used each rejection as a diagnostic — fixing a specific gap each time.',
+      'Skill That Changed Everything: She invested 3 months learning SQL and data visualisation deeply — a skill most of her peers had only surface-level knowledge of.',
+      'Advice to 2023–2025 Graduates: "The market is tough right now but skills compound. Spend 2 hours every day building something real. Portfolios beat certificates every time."',
+      'Where She Is Now: Data Analyst at a Fortune 500 company, recently promoted after 8 months, and building a free SQL learning resource for first-generation college students.'
+    ]
+  };
+
+  insightData.story_ramya = {
+    icon: '🌟',
+    title: 'Ramya Ramakrishnan — Alumni 2025',
+    desc: 'Ramya is the most recent graduate in this spotlight — class of 2025. She represents the new generation of alumni who blended AI tools, strong fundamentals, and a clear personal brand to stand out in an incredibly competitive market.',
+    points: [
+      'AI-native Graduate: Ramya built her final-year project using LLMs and RAG architecture — a technical depth rare for undergraduates that immediately set her apart in interviews.',
+      'Personal Branding: She documented her entire learning journey on LinkedIn for 6 months before graduation — by the time she applied for jobs, three companies reached out to her first.',
+      'Advice to Current Students: "Start building your online presence in your second year — not your final year. Recruiters notice consistency over time, not last-minute effort."',
+      'Where She Is Now: AI/ML Engineer at a top-tier tech company, just 4 months post-graduation, and already contributing to a production recommendation system used by millions.'
+    ]
+  };
+
+  insightData.story_anupriya = {
+    icon: '🌟',
+    title: 'Anupriya S — Alumni 2012',
+    desc: 'Anupriya graduated in 2012 and spent the first decade of her career mastering backend engineering before making a bold switch into entrepreneurship. Today she runs a profitable SaaS company that serves over 3,000 small businesses across South India.',
+    points: [
+      'Mastery Before Entrepreneurship: Anupriya spent 8 years becoming an exceptional engineer before starting her own company — she credits this foundation for every good technical decision she has made as a founder.',
+      'The Leap: In 2020, during the pandemic, she quit her well-paying job to build a billing and inventory SaaS for local kirana stores — solving a problem she had personally observed for years.',
+      'Advice to Aspiring Founders: "Do not start a company because it sounds cool. Start one because you are obsessed with a specific problem and you have the skills to solve it better than anyone else."',
+      'Where She Is Now: Founder & CEO of a bootstrapped SaaS company with ₹2Cr ARR, a team of 11, and plans to expand to Sri Lanka and Malaysia in 2026.'
+    ]
+  };
+</script>
+<!-- ===== END ALUMNI STORIES ===== -->
+<!-- ===== CAREER TIPS ===== -->
+<script>
+  function toggleCareerTips(e) {
+    e.preventDefault();
+    var b = document.getElementById('careerTipsList');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+  }
+
+  insightData.tip_keerthi = {
+    icon: '💡',
+    title: 'Career Tips by Keerthi Pratheep — Alumni 2008',
+    desc: 'Keerthi graduated during the 2008 recession and built a 15-year career from scratch. Her tips come from real survival, pivots, and hard-won wisdom across non-profit, fintech, and product leadership.',
+    points: [
+      'Network Before You Need It: Keerthi\'s biggest regret is not building relationships early. Connect with seniors, alumni, and peers now — not when you are desperate for a job or reference.',
+      'Own Your Failures: She was passed over for promotion twice before making VP. Each time she asked for direct feedback, acted on it, and came back stronger. Accountability accelerates growth.',
+      'Learn the Business Side: Engineers and analysts who understand revenue, margins, and customer acquisition become 10x more valuable than those who only know their technical domain.',
+      'Tip #1: "Every five years, audit your skills against the market. If what you know today was equally valuable five years ago — you are falling behind. Stay ahead by learning continuously."'
+    ]
+  };
+
+  insightData.tip_anupriya = {
+    icon: '💡',
+    title: 'Career Tips by Anupriya S — Alumni 2012',
+    desc: 'Anupriya spent 8 years as a backend engineer before founding her own SaaS company. Her tips blend the discipline of deep technical work with the real-world lessons of building and running a business.',
+    points: [
+      'Master One Thing First: Anupriya spent years becoming truly excellent at backend systems before diversifying. Deep expertise in one area gives you credibility and confidence to branch out.',
+      'Talk to Customers Early: Whether you are a developer, analyst, or manager — the closer you are to the actual user, the better your decisions. Seek customer conversations proactively.',
+      'Document Everything: She kept a career journal — wins, failures, lessons, feedback. Looking back at it helped her spot patterns and make better decisions at every stage.',
+      'Tip #1: "Do not confuse being busy with making progress. Every week, ask yourself — what did I ship, learn, or improve? If you cannot answer clearly, you are just spinning your wheels."'
+    ]
+  };
+
+  insightData.tip_thrisha = {
+    icon: '💡',
+    title: 'Career Tips by Thrisha Janarthanam — Alumni 2019',
+    desc: 'Thrisha went from zero internship experience to Senior Engineer in four years. Her tips are practical, fast-paced, and built for the current job market where portfolios matter more than pedigree.',
+    points: [
+      'Build Before You Apply: Thrisha spent 3 months building side projects before applying for her first job. Employers hired her for what she had already built — not what she promised to learn.',
+      'Volunteer for Visibility: She raised her hand for a critical production bug fix that nobody else wanted. That single act of ownership changed how leadership saw her permanently.',
+      'Find a Work Mentor Fast: Within her first 3 months, Thrisha identified a senior engineer she admired and asked if they could do a 30-minute monthly check-in. That relationship changed her career trajectory.',
+      'Tip #1: "Stop waiting until you feel ready. Apply for the role that is slightly above your level. The stretch will force growth you cannot get from comfortable assignments."'
+    ]
+  };
+
+  insightData.tip_dharshini = {
+    icon: '💡',
+    title: 'Career Tips by Dharshini T — Alumni 2023',
+    desc: 'Dharshini faced 14 rejections before landing her role at a Fortune 500 company. Her tips are raw, recent, and perfectly calibrated for graduates entering a competitive 2020s job market.',
+    points: [
+      'Treat Rejections as Diagnostics: After every rejection, Dharshini wrote down what she thinks went wrong and fixed one specific thing. By rejection 10, her interview performance had transformed completely.',
+      'Go Deep on One Skill: While classmates collected surface-level certificates, she spent 3 months going deep on SQL and data visualisation. Depth beats breadth when you are new to the market.',
+      'Follow Up After Interviews: She sent a personalised thank-you note after every interview — summarising what she learned and reaffirming her interest. Two offers came from companies that initially said no.',
+      'Tip #1: "Your degree gets you the first interview. Your portfolio gets you the offer. Start building real projects from semester 3 — not your final year when everyone else is scrambling."'
+    ]
+  };
+
+  insightData.tip_ramya = {
+    icon: '💡',
+    title: 'Career Tips by Ramya Ramakrishnan — Alumni 2025',
+    desc: 'Ramya is the class of 2025 — the most recent graduate in this network. Her tips reflect the new reality: AI tools, personal branding, and technical depth are the three things that separated her from hundreds of other applicants.',
+    points: [
+      'Document Your Learning Publicly: Ramya posted her learning journey on LinkedIn every week for 6 months before graduation. By the time she applied, three companies had already reached out to her first.',
+      'Use AI as a Multiplier, Not a Shortcut: She used AI tools to build more ambitious projects than her peers — but always understood the underlying concepts. Interviewers could not tell the difference; she could.',
+      'Apply Early and Often: Ramya applied to 60+ companies starting 6 months before graduation. She tracked every application in a spreadsheet — response rate, stage, feedback — and iterated her approach weekly.',
+      'Tip #1: "The students who struggled to find jobs in 2025 were the ones who waited until their final semester. Start your job search 12 months early. Consistency in applications compounds just like skills do."'
+    ]
+  };
+</script>
+<!-- ===== END CAREER TIPS ===== -->
+<!-- ===== WHATSAPP ALUMNI CHAT ===== -->
+
+<!-- Floating WhatsApp Button -->
+<div id="waBtn" onclick="openWAChat()" style="
+  position:fixed; bottom:90px; right:20px; z-index:4000;
+  width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; box-shadow:0 4px 20px rgba(37,211,102,0.5);
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  animation: waPulse 2.5s infinite;
+" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</div>
+
+<!-- WhatsApp Chat Window -->
+<div id="waChatWindow" style="display:none; position:fixed; bottom:90px; right:20px; z-index:4001;
+  width:360px; height:580px; border-radius:16px; overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6); font-family:'Segoe UI',sans-serif;
+  flex-direction:column; animation:waSlideUp 0.3s ease;">
+
+  <!-- Header: Alumni selector -->
+  <div style="background:linear-gradient(135deg,#075E54,#128C7E); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+    <div onclick="closeWAChat()" style="cursor:pointer; color:rgba(255,255,255,0.8); font-size:20px; margin-right:4px;">&#8592;</div>
+    <div id="waAvatar" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"></div>
+    <div style="flex:1;">
+      <div id="waName" style="color:#fff;font-weight:600;font-size:0.95rem;"></div>
+      <div id="waBatch" style="color:rgba(255,255,255,0.7);font-size:0.75rem;"></div>
+    </div>
+    <div onclick="showAlumniSelector()" style="cursor:pointer;color:rgba(255,255,255,0.8);font-size:13px;background:rgba(255,255,255,0.15);padding:4px 10px;border-radius:20px;">Change</div>
+  </div>
+
+  <!-- Alumni Selector Panel -->
+  <div id="waSelector" style="display:flex;flex-direction:column;background:#ECE5DD;height:100%;">
+    <div style="background:#075E54;padding:14px 16px;">
+      <div style="color:#fff;font-weight:600;font-size:1rem;">💬 Alumni Connect Chat</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:0.8rem;">Select an alumni to chat with</div>
+    </div>
+    <div style="overflow-y:auto;flex:1;padding:10px 0;">
+      <div class="wa-alumni-item" onclick="selectAlumni('keerthi')" style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.08);background:#fff;transition:background 0.2s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩</div>
+        <div><div style="font-weight:600;color:#111;font-size:0.9rem;">Keerthi Pratheep</div><div style="color:#666;font-size:0.78rem;">Alumni 2008 · VP of Product, Fintech</div></div>
+      </div>
+      <div class="wa-alumni-item" onclick="selectAlumni('anupriya')" style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.08);background:#fff;transition:background 0.2s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩</div>
+        <div><div style="font-weight:600;color:#111;font-size:0.9rem;">Anupriya S</div><div style="color:#666;font-size:0.78rem;">Alumni 2012 · Founder & CEO, SaaS</div></div>
+      </div>
+      <div class="wa-alumni-item" onclick="selectAlumni('thrisha')" style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.08);background:#fff;transition:background 0.2s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩</div>
+        <div><div style="font-weight:600;color:#111;font-size:0.9rem;">Thrisha Janarthanam</div><div style="color:#666;font-size:0.78rem;">Alumni 2019 · Senior Engineer, Startup</div></div>
+      </div>
+      <div class="wa-alumni-item" onclick="selectAlumni('dharshini')" style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.08);background:#fff;transition:background 0.2s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#43e97b,#38f9d7);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩</div>
+        <div><div style="font-weight:600;color:#111;font-size:0.9rem;">Dharshini T</div><div style="color:#666;font-size:0.78rem;">Alumni 2023 · Data Analyst, Fortune 500</div></div>
+      </div>
+      <div class="wa-alumni-item" onclick="selectAlumni('ramya')" style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.08);background:#fff;transition:background 0.2s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩</div>
+        <div><div style="font-weight:600;color:#111;font-size:0.9rem;">Ramya Ramakrishnan</div><div style="color:#666;font-size:0.78rem;">Alumni 2025 · AI/ML Engineer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div id="waChatArea" style="display:none;flex-direction:column;height:100%;background:#ECE5DD;">
+    <!-- Messages -->
+    <div id="waMessages" style="flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;height:430px;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><text y=%2245%22 font-size=%2240%22 opacity=%220.03%22>💬</text></svg>');"></div>
+    <!-- Typing indicator -->
+    <div id="waTyping" style="display:none;padding:6px 16px;">
+      <span style="background:#fff;padding:6px 12px;border-radius:12px;font-size:0.78rem;color:#666;">typing...</span>
+    </div>
+    <!-- Input -->
+    <div style="background:#f0f0f0;padding:8px 10px;display:flex;align-items:center;gap:8px;border-top:1px solid #ddd;">
+      <input id="waInput" type="text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendWAMessage()" style="flex:1;padding:10px 14px;border-radius:24px;border:none;outline:none;background:#fff;font-size:0.88rem;color:#111;font-family:'Segoe UI',sans-serif;">
+      <div onclick="sendWAMessage()" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes waPulse {
+    0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);}
+    50%{box-shadow:0 4px 30px rgba(37,211,102,0.8);}
+  }
+  @keyframes waSlideUp {
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  #waChatWindow { display:none; flex-direction:column; }
+  #waChatWindow.open { display:flex !important; }
+  .wa-msg-out {
+    align-self:flex-end; background:#DCF8C6; color:#111;
+    padding:8px 12px; border-radius:12px 2px 12px 12px;
+    max-width:78%; font-size:0.85rem; line-height:1.45;
+    box-shadow:0 1px 2px rgba(0,0,0,0.15);
+  }
+  .wa-msg-in {
+    align-self:flex-start; background:#fff; color:#111;
+    padding:8px 12px; border-radius:2px 12px 12px 12px;
+    max-width:78%; font-size:0.85rem; line-height:1.45;
+    box-shadow:0 1px 2px rgba(0,0,0,0.15);
+  }
+  .wa-time { font-size:0.65rem; color:#999; margin-top:3px; text-align:right; }
+</style>
+
+<script>
+var waCurrentAlumni = null;
+var waChats = {};
+
+var waPersonas = {
+  keerthi: {
+    name: 'Keerthi Pratheep',
+    batch: 'Alumni 2008 · VP of Product',
+    emoji: '👩',
+    color: 'linear-gradient(135deg,#667eea,#764ba2)',
+    greeting: "Hi! I'm Keerthi 😊 Batch of 2008. I've been in the industry for 15+ years now — from surviving the 2008 recession to becoming VP of Product at a fintech unicorn. Ask me anything about career pivots, product management, or navigating tough markets!",
+    knowledge: {
+      job: "Getting a job requires three things: skills, network, and visibility. When I graduated in 2008 during the recession, I couldn't find a tech job — so I joined an NGO and built real skills there. Don't be picky about your first role. Focus on learning.",
+      salary: "For salary negotiations: always research market rates first. Know your worth before the conversation. In fintech, salaries vary widely — but asking for 15-20% above the initial offer is standard practice. They expect you to negotiate!",
+      career: "Career growth is not linear. I spent 4 years in non-profit before pivoting to product management. That 'detour' actually gave me skills my peers didn't have. Every experience is data — use it.",
+      product: "Product management is about outcomes, not features. The best PMs I've hired are those who obsess over user problems, not solutions. Learn to write clear problem statements and measure impact with real metrics.",
+      interview: "For interviews: prepare 5-7 strong stories using the STAR format. Most PM interviews are really testing your thinking process, not your answers. Think out loud — interviewers want to see how your mind works.",
+      network: "Networking feels fake but it's not. I treat it as learning from people I admire. Send a specific, thoughtful message — not 'can we connect?'. Ask one genuine question. That's it. Most people love talking about their work.",
+      startup: "Startup vs corporate: I've done both. Corporates give you structure, mentors, and stability. Startups give you ownership and speed. Early career — consider a corporate for foundation. Mid career — a startup will accelerate you dramatically.",
+      college: "College is for building foundations, not for getting placed. The students who stand out are those who built real things — projects, clubs, contributions. Grades help, but portfolio is what gets you hired.",
+      default: "That's a great question! Based on my 15 years in tech and product, I'd say the key is always to focus on impact over effort. What specific aspect are you curious about? I'm happy to go deeper! 😊"
+    }
+  },
+  anupriya: {
+    name: 'Anupriya S',
+    batch: 'Alumni 2012 · Founder & CEO',
+    emoji: '👩',
+    color: 'linear-gradient(135deg,#f093fb,#f5576c)',
+    greeting: "Hello! I'm Anupriya, batch of 2012 👋 I spent 8 years as a backend engineer before founding my own SaaS company. Now we serve 3,000+ small businesses and have ₹2Cr ARR. Ask me anything about engineering, startups, or building products people actually pay for!",
+    knowledge: {
+      startup: "Starting a company: validate before you build. I talked to 50 kirana store owners before writing a single line of code for my SaaS. Most startup failures are not technical — they're 'building something nobody wanted'.",
+      job: "For getting your first job: build something real and put it on GitHub. When I was hiring, I ignored resumes and went straight to GitHub. Show me working code. That's your real resume.",
+      salary: "Salary in startups vs corporates: corporates pay more upfront. Startups often compensate with equity — but only join if you genuinely believe in the mission. Don't take a pay cut for vague equity promises from a company with no revenue.",
+      engineer: "To grow as an engineer: read production code, not just tutorials. Find an open-source project you use and contribute to it. Understanding real-world codebases is what separates junior from senior engineers.",
+      coding: "Coding skills: master one language deeply before learning five shallowly. I was a Python and Go specialist. That depth gave me the credibility to lead technical teams even as a non-technical founder today.",
+      money: "Revenue is oxygen for a business. Everything else — users, growth, press — is vanity until someone pays you. My first ₹1,000 in revenue felt more real than 1,000 free users ever did.",
+      founder: "Being a founder is lonely but incredibly rewarding. The hardest part is not the technical challenges — it's the psychological ones. Find a community of other founders. It changes everything.",
+      college: "In college, spend time on projects that solve real problems. I built a small inventory tracker for my uncle's shop in 3rd year — that became the seed idea for my company 8 years later!",
+      default: "Interesting question! As a founder who came from engineering, I always think about problems from a 'what's the root cause' angle. What's the actual problem you're trying to solve? Tell me more and I'll give you a direct answer! 🚀"
+    }
+  },
+  thrisha: {
+    name: 'Thrisha Janarthanam',
+    batch: 'Alumni 2019 · Senior Engineer',
+    emoji: '👩',
+    color: 'linear-gradient(135deg,#4facfe,#00f2fe)',
+    greeting: "Hey there! 👋 Thrisha here, 2019 batch. I had zero internship experience when I graduated — built my way up through open-source and side projects. Now I'm a Senior Engineer leading a team of 12. Ask me anything about engineering careers, interviews, or growing fast in tech!",
+    knowledge: {
+      job: "Getting a job without experience: build projects. I had no internship but 8 GitHub projects. One of them was a real-time chat app — the company that hired me was building exactly that. Portfolio > resume every single time.",
+      interview: "For coding interviews: practice patterns, not just problems. LeetCode is fine but understand WHY solutions work. For every problem, ask yourself: what pattern is this? DP? Sliding window? Two pointers? Once you see patterns, interviews become predictable.",
+      career: "Career growth comes from taking ownership. My first 6 months I just did assigned tasks. Then I voluntarily fixed a production bug nobody else wanted to touch. That changed everything — suddenly I was trusted with more critical work.",
+      github: "GitHub is your professional identity in 2024+. Commit consistently, write good READMEs, contribute to open source. A recruiter told me she found my profile before I even applied. That's the power of visible work.",
+      mentor: "Find a senior engineer at your company within the first month. Ask them for 30-minute monthly check-ins. Most seniors LOVE mentoring — they just don't get asked. This one habit accelerated my growth more than any course.",
+      coding: "Writing clean code: read 'Clean Code' by Robert Martin. But more importantly, read your own code 3 days later. If it confuses you, it will confuse your teammates. Clarity is the highest form of engineering skill.",
+      salary: "Salary growth in engineering is exponential not linear. Junior to mid is 20-40%. Mid to senior is 40-80%. Senior to lead can double your comp. The key is proving scope of impact, not just years of experience.",
+      college: "If you're still in college: build, don't just study. Every project should solve a real problem — even a small one. My chat app was built because I was frustrated with existing tools. That personal frustration led to my career.",
+      default: "Great question! As someone who's gone through the grind pretty recently, I get it. The tech industry moves fast and the advice from 10 years ago doesn't always apply anymore. What specifically are you navigating right now? 💻"
+    }
+  },
+  dharshini: {
+    name: 'Dharshini T',
+    batch: 'Alumni 2023 · Data Analyst',
+    emoji: '👩',
+    color: 'linear-gradient(135deg,#43e97b,#38f9d7)',
+    greeting: "Hi! I'm Dharshini, 2023 batch 😊 Honestly I had a tough placement season — 14 rejections before my offer. Now I'm a Data Analyst at a Fortune 500 and got promoted in 8 months! Ask me anything about data careers, handling rejections, or breaking into analytics!",
+    knowledge: {
+      job: "My job search had 14 rejections. After each one, I wrote down what went wrong and fixed ONE thing. By rejection 10, my interviews were completely different. Rejection is data — use it diagnostically.",
+      data: "To get into data analytics: SQL is non-negotiable. Every single data interview tests it. Master window functions, CTEs, and query optimization. Then learn one viz tool — Tableau or Power BI. That combo gets you 80% of entry-level data jobs.",
+      sql: "SQL tips: practice on real datasets, not toy examples. Use Kaggle or download public government datasets. Write queries that answer actual business questions. The difference between a good analyst and average is asking 'so what?' after every query.",
+      rejection: "Handling rejections: don't take them personally. Each rejection is telling you something specific. Ask for feedback when possible — most companies won't give it, but some will. That feedback is gold.",
+      career: "Career growth in data: the fastest path is becoming a trusted business partner, not just a report generator. Learn to translate data into decisions. When your analysis leads to a product change or cost saving, that's when you get noticed.",
+      interview: "Data analyst interviews have 3 parts: SQL test, case study, and behavioral. For SQL — practice daily. For case studies — think out loud and structure your approach before diving in. For behavioral — have 3-4 strong stories ready.",
+      salary: "Entry level data analyst salaries vary widely. In India, ₹4-8 LPA for freshers at good companies. Abroad it's much higher. The jump to senior analyst usually comes with 20-30% bump. Certifications help but experience is what matters.",
+      college: "In college, learn SQL and basic statistics properly — not just theoretically. Do one end-to-end data project: collect data, clean it, analyze it, visualize it, and present findings. That project alone will set you apart from 90% of applicants.",
+      default: "I feel you — the 2023-2025 job market is tough! But it's not impossible. I went from 14 rejections to a Fortune 500 offer. What are you struggling with specifically? I want to give you practical advice, not generic tips 📊"
+    }
+  },
+  ramya: {
+    name: 'Ramya Ramakrishnan',
+    batch: 'Alumni 2025 · AI/ML Engineer',
+    emoji: '👩',
+    color: 'linear-gradient(135deg,#f59e0b,#ef4444)',
+    greeting: "Heyy! 🤖 Ramya here, freshest alumni — 2025 batch! Got placed at a top tech company doing AI/ML engineering. I used personal branding + strong fundamentals + AI tools to stand out. Ask me anything about AI careers, getting placed in 2025, or building cool projects!",
+    knowledge: {
+      ai: "AI/ML is THE field right now. But don't just learn to call APIs — understand the fundamentals. Know how transformers work, understand embeddings, learn prompt engineering. Companies want people who can build WITH AI, not just use ChatGPT.",
+      job: "Getting placed in 2025: start your job search 12 months early. Apply to 60+ companies. Track everything in a spreadsheet. Iterate your approach based on response rates. Treat job hunting like a data problem — it is one.",
+      linkedin: "LinkedIn is your most underrated career tool. Post your learning journey consistently — not just project dumps. I posted weekly for 6 months before graduation. By placement season, 3 companies had already DM'd me. Consistency is everything.",
+      project: "For projects: use AI tools to build more ambitious things than you could alone. I built a RAG-based document Q&A system in 3rd year. It was complex enough to impress interviewers but approachable enough to explain clearly. Aim for that sweet spot.",
+      interview: "AI/ML interviews in 2025: expect system design for ML systems (how would you build a recommendation engine?), coding in Python, statistics/probability, and ML concepts. Practice explaining models simply — if you can't explain it to a non-technical person, you don't understand it well enough.",
+      college: "If you're in college right now: build your LinkedIn presence from 2nd year, not final year. Learn one AI framework deeply — PyTorch or TensorFlow. Build projects that solve real problems. Document everything publicly. Recruiters are watching.",
+      career: "AI careers are evolving fast. Prompt engineering is real but commoditizing. ML Engineering, MLOps, and AI Safety are where the long-term opportunities are. Build fundamentals that won't expire when the next model comes out.",
+      salary: "AI/ML salaries are the highest in tech right now. Fresh graduates at top companies in India get ₹15-30 LPA. Abroad, $120k-180k for new grads at FAANG. The demand is real — but so is the competition. Depth wins.",
+      default: "Love this question! As the newest alumni here, I'm literally living the 2025 job market reality. The rules have changed — AI tools, personal branding, and fundamentals are the new trinity. What's on your mind? Let's figure it out together! ✨"
+    }
+  }
+};
+
+function getWATime() {
+  var now = new Date();
+  return now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+}
+
+function openWAChat() {
+  var win = document.getElementById('waChatWindow');
+  win.classList.add('open');
+  document.getElementById('waBtn').style.display = 'none';
+}
+
+function closeWAChat() {
+  var win = document.getElementById('waChatWindow');
+  win.classList.remove('open');
+  document.getElementById('waBtn').style.display = 'flex';
+}
+
+function showAlumniSelector() {
+  document.getElementById('waSelector').style.display = 'flex';
+  document.getElementById('waChatArea').style.display = 'none';
+}
+
+function selectAlumni(key) {
+  waCurrentAlumni = key;
+  var p = waPersonas[key];
+  document.getElementById('waAvatar').textContent = p.emoji;
+  document.getElementById('waAvatar').style.background = p.color;
+  document.getElementById('waName').textContent = p.name;
+  document.getElementById('waBatch').textContent = p.batch;
+  document.getElementById('waSelector').style.display = 'none';
+  document.getElementById('waChatArea').style.display = 'flex';
+
+  var msgs = document.getElementById('waMessages');
+  if (!waChats[key]) {
+    waChats[key] = [];
+    msgs.innerHTML = '';
+    // Date stamp
+    var ds = document.createElement('div');
+    ds.style.cssText = 'text-align:center;font-size:0.72rem;color:#666;background:rgba(255,255,255,0.7);padding:3px 10px;border-radius:10px;align-self:center;margin:4px 0;';
+    ds.textContent = 'Today';
+    msgs.appendChild(ds);
+    // Greeting
+    setTimeout(function() {
+      appendWAMsg(p.greeting, 'in', key);
+    }, 500);
+  } else {
+    msgs.innerHTML = '';
+    waChats[key].forEach(function(m) {
+      renderWAMsg(m.text, m.type);
+    });
+  }
+  document.getElementById('waInput').focus();
+}
+
+function appendWAMsg(text, type, key) {
+  if (key && waChats[key]) waChats[key].push({text:text,type:type});
+  renderWAMsg(text, type);
+}
+
+function renderWAMsg(text, type) {
+  var msgs = document.getElementById('waMessages');
+  var div = document.createElement('div');
+  div.className = type === 'out' ? 'wa-msg-out' : 'wa-msg-in';
+  div.innerHTML = text.replace(/\n/g,'<br>') + '<div class="wa-time">' + getWATime() + (type==='out'?' ✓✓':'') + '</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function getWAReply(question, key) {
+  var p = waPersonas[key];
+  var q = question.toLowerCase();
+  var k = p.knowledge;
+
+  if (q.includes('job') || q.includes('placement') || q.includes('hire') || q.includes('work')) return k.job || k.default;
+  if (q.includes('salary') || q.includes('pay') || q.includes('money') || q.includes('ctc') || q.includes('lpa')) return k.salary || k.default;
+  if (q.includes('interview') || q.includes('crack') || q.includes('prepare')) return k.interview || k.default;
+  if (q.includes('career') || q.includes('grow') || q.includes('promotion') || q.includes('future')) return k.career || k.default;
+  if (q.includes('startup') || q.includes('founder') || q.includes('entrepreneur') || q.includes('business')) return k.startup || k.default;
+  if (q.includes('college') || q.includes('student') || q.includes('degree') || q.includes('campus')) return k.college || k.default;
+  if (q.includes('sql') || q.includes('data') || q.includes('analytics') || q.includes('analyst')) return k.data || k.sql || k.default;
+  if (q.includes('ai') || q.includes('ml') || q.includes('machine learning') || q.includes('artificial')) return k.ai || k.default;
+  if (q.includes('code') || q.includes('coding') || q.includes('programming') || q.includes('engineer')) return k.coding || k.engineer || k.default;
+  if (q.includes('github') || q.includes('project') || q.includes('portfolio') || q.includes('build')) return k.github || k.project || k.default;
+  if (q.includes('network') || q.includes('connect') || q.includes('linkedin')) return k.network || k.linkedin || k.default;
+  if (q.includes('reject') || q.includes('fail') || q.includes('struggle')) return k.rejection || k.default;
+  if (q.includes('product') || q.includes('pm') || q.includes('manager')) return k.product || k.default;
+  if (q.includes('mentor') || q.includes('guide') || q.includes('advice')) return k.mentor || k.default;
+  if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('hai')) return 'Hey! Great to hear from you 😊 What would you like to know? I\'m happy to help with anything about careers, college, interviews, or life in the industry!';
+  if (q.includes('thank') || q.includes('thanks')) return 'So glad I could help! 🙏 Feel free to reach out anytime. That\'s what the alumni network is for! All the best 💪';
+  if (q.includes('who are you') || q.includes('about you') || q.includes('tell me about')) return 'I\'m ' + waPersonas[key].name + ' — ' + waPersonas[key].batch + '. Happy to share everything I\'ve learned! What do you want to know? 😊';
+  return k.default;
+}
+
+function sendWAMessage() {
+  if (!waCurrentAlumni) return;
+  var input = document.getElementById('waInput');
+  var text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  appendWAMsg(text, 'out', waCurrentAlumni);
+
+  // Show typing
+  var typing = document.getElementById('waTyping');
+  typing.style.display = 'block';
+  var delay = 1000 + Math.random() * 1000;
+  setTimeout(function() {
+    typing.style.display = 'none';
+    var reply = getWAReply(text, waCurrentAlumni);
+    appendWAMsg(reply, 'in', waCurrentAlumni);
+  }, delay);
+}
+</script>
+<!-- ===== END WHATSAPP ALUMNI CHAT ===== -->
+</body>
+</html>

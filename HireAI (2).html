@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireAI — Agentic AI Hiring Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+:root{--bg-primary:#080c14;--bg-secondary:#0d1321;--bg-card:#111827;--border:rgba(255,255,255,0.07);--border-accent:rgba(56,189,248,0.3);--accent-cyan:#38bdf8;--accent-blue:#6366f1;--accent-green:#34d399;--accent-orange:#fb923c;--accent-pink:#f472b6;--text-primary:#f1f5f9;--text-secondary:#94a3b8;--text-muted:#475569;--gradient-hero:linear-gradient(135deg,#0d1321 0%,#111827 50%,#0a1628 100%);--gradient-accent:linear-gradient(135deg,#38bdf8,#6366f1);--gradient-card:linear-gradient(145deg,#111827,#0d1a2d);--shadow-card:0 4px 24px rgba(0,0,0,0.4);--shadow-glow:0 0 40px rgba(56,189,248,0.12);--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--font-display:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;--transition:0.3s cubic-bezier(0.4,0,0.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--accent-cyan);border-radius:3px}
+h1,h2,h3,h4,h5{font-family:var(--font-display);line-height:1.2;color:var(--text-primary)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700}
+h3{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600}
+h4{font-size:1.05rem;font-weight:600}
+p{color:var(--text-secondary);line-height:1.75}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:90px 0}
+
+/* PAGE NAV BUTTONS */
+.page-nav{position:fixed;top:80px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:6px}
+.pnav-btn{padding:7px 13px;background:rgba(8,12,20,0.92);border:1px solid var(--border);border-radius:8px;font-size:0.72rem;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:var(--transition);text-align:center;backdrop-filter:blur(12px);font-family:var(--font-body)}
+.pnav-btn:hover,.pnav-btn.active{border-color:var(--accent-cyan);color:var(--accent-cyan);background:rgba(56,189,248,0.08)}
+.page-section{display:none}.page-section.visible{display:block}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(8,12,20,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.navbar.scrolled{background:rgba(8,12,20,0.98);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:var(--text-primary);cursor:pointer}
+.logo-icon{width:36px;height:36px;background:var(--gradient-accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--text-secondary);padding:8px 13px;border-radius:var(--radius-sm);transition:var(--transition);cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--text-primary);background:rgba(255,255,255,0.06)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:0.9rem;font-weight:600;padding:11px 22px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:var(--transition);white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--gradient-accent);color:#fff;box-shadow:0 4px 20px rgba(56,189,248,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(56,189,248,.4)}
+.btn-outline{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
+.btn-outline:hover{background:rgba(255,255,255,.06);border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--text-primary)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-lg{font-size:1rem;padding:14px 28px;border-radius:var(--radius-md)}
+.btn-sm{font-size:.82rem;padding:8px 16px}
+
+/* CARDS */
+.card{background:var(--gradient-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:var(--transition);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(56,189,248,.03) 0%,transparent 60%);opacity:0;transition:var(--transition);pointer-events:none}
+.card:hover{border-color:var(--border-accent);transform:translateY(-4px);box-shadow:var(--shadow-card),var(--shadow-glow)}
+.card:hover::before{opacity:1}
+
+/* SECTION LABEL */
+.section-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-cyan);background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);padding:5px 13px;border-radius:100px;margin-bottom:14px}
+.section-header{max-width:600px;margin-bottom:56px}
+.section-header.centered{text-align:center;margin:0 auto 56px}
+.section-header h2{margin-bottom:14px}
+.gradient-text{background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:70px;background:var(--gradient-hero);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15}
+.hero-orb-1{width:600px;height:600px;top:-200px;right:-100px;background:var(--accent-cyan)}
+.hero-orb-2{width:400px;height:400px;bottom:-100px;left:-100px;background:var(--accent-blue)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:100px;padding:6px 16px;font-size:.78rem;font-weight:600;color:var(--accent-cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.hero-eyebrow .dot{width:6px;height:6px;background:var(--accent-cyan);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-title{margin-bottom:22px}
+.hero-desc{font-size:1.05rem;max-width:540px;margin-bottom:36px;color:var(--text-secondary)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:50px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;gap:4px}
+.stat-value{font-family:var(--font-display);font-size:2rem;font-weight:800;background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.78rem;color:var(--text-muted);font-weight:500}
+.hero-visual{position:relative}
+.hero-card-main{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.hero-card-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.ai-avatar{width:42px;height:42px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:20px}
+.candidate-score-ring{width:100px;height:100px;position:relative;margin:16px auto}
+.score-ring-svg{transform:rotate(-90deg)}
+.score-ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:8}
+.score-ring-fill{fill:none;stroke:url(#scoreGradient);stroke-width:8;stroke-linecap:round;stroke-dasharray:251;stroke-dashoffset:50}
+.score-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.score-number{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--accent-cyan)}
+.mini-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-md);padding:11px 14px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.mini-card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.mini-card-text{font-size:.8rem;color:var(--text-secondary)}
+.mini-card-text strong{display:block;color:var(--text-primary);font-weight:600;margin-bottom:2px}
+.floating-badge{position:absolute;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:9px 13px;display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:float 3s ease-in-out infinite}
+.floating-badge-1{top:-20px;left:-30px;animation-delay:0s}
+.floating-badge-2{bottom:40px;right:-20px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.feature-icon{width:50px;height:50px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;position:relative}
+.feature-icon::after{content:'';position:absolute;inset:-1px;border-radius:inherit;border:1px solid;opacity:.3}
+.icon-cyan{background:rgba(56,189,248,.1);color:var(--accent-cyan)}.icon-cyan::after{border-color:var(--accent-cyan)}
+.icon-blue{background:rgba(99,102,241,.1);color:var(--accent-blue)}.icon-blue::after{border-color:var(--accent-blue)}
+.icon-green{background:rgba(52,211,153,.1);color:var(--accent-green)}.icon-green::after{border-color:var(--accent-green)}
+.icon-orange{background:rgba(251,146,60,.1);color:var(--accent-orange)}.icon-orange::after{border-color:var(--accent-orange)}
+.icon-pink{background:rgba(244,114,182,.1);color:var(--accent-pink)}.icon-pink::after{border-color:var(--accent-pink)}
+
+/* TECH */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tech-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 22px;text-align:center;transition:var(--transition)}
+.tech-card:hover{border-color:var(--border-accent);transform:translateY(-4px);box-shadow:var(--shadow-glow)}
+.tech-logo{font-size:2.8rem;margin-bottom:14px;display:block}
+
+/* BADGES & TAGS */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:.73rem;font-weight:600}
+.badge-pending{color:var(--accent-orange);background:rgba(251,146,60,.1)}
+.badge-passed{color:var(--accent-green);background:rgba(52,211,153,.1)}
+.badge-failed{color:#f87171;background:rgba(248,113,113,.1)}
+.badge-review{color:var(--accent-cyan);background:rgba(56,189,248,.1)}
+.badge-active{color:var(--accent-green);background:rgba(52,211,153,.1)}
+.badge-closed{color:var(--text-muted);background:rgba(255,255,255,.06)}
+.tag{font-size:.73rem;font-weight:600;padding:3px 9px;border-radius:100px;border:1px solid}
+.tag-cyan{color:var(--accent-cyan);background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.25)}
+.tag-blue{color:var(--accent-blue);background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.25)}
+.tag-green{color:var(--accent-green);background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.25)}
+.tag-orange{color:var(--accent-orange);background:rgba(251,146,60,.08);border-color:rgba(251,146,60,.25)}
+
+/* PROGRESS */
+.progress-bar{width:100%;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;border-radius:3px;background:var(--gradient-accent);transition:width 1s ease}
+
+/* FORM */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.83rem;font-weight:600;color:var(--text-secondary);margin-bottom:7px}
+.form-control{width:100%;padding:11px 15px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font-body);font-size:.9rem;transition:var(--transition);outline:none}
+.form-control:focus{border-color:var(--accent-cyan);background:rgba(56,189,248,.05);box-shadow:0 0 0 3px rgba(56,189,248,.1)}
+.form-control::placeholder{color:var(--text-muted)}
+select.form-control option{background:var(--bg-card)}
+
+/* ROLE TOGGLE */
+.role-toggle{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:26px}
+.role-btn{flex:1;padding:10px;border:none;background:transparent;color:var(--text-secondary);font-family:var(--font-body);font-size:.88rem;font-weight:600;border-radius:8px;cursor:pointer;transition:var(--transition)}
+.role-btn.active{background:var(--gradient-accent);color:#fff;box-shadow:0 2px 12px rgba(56,189,248,.3)}
+
+/* DASHBOARD */
+.dashboard-layout{display:flex;min-height:calc(100vh - 70px);padding-top:70px}
+.sidebar{width:240px;background:var(--bg-secondary);border-right:1px solid var(--border);padding:20px 14px;flex-shrink:0}
+.sidebar-title{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);padding:0 10px;margin-bottom:6px;margin-top:20px}
+.sidebar-title:first-child{margin-top:0}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-sm);color:var(--text-secondary);font-size:.88rem;font-weight:500;transition:var(--transition);cursor:pointer;margin-bottom:2px}
+.sidebar-link:hover,.sidebar-link.active{color:var(--text-primary);background:rgba(255,255,255,.06)}
+.sidebar-link.active{color:var(--accent-cyan);background:rgba(56,189,248,.08)}
+.sidebar-link .icon{font-size:15px;width:20px;text-align:center}
+.dashboard-main{flex:1;padding:28px;background:var(--bg-primary);overflow-y:auto}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px}
+.dash-header h2{margin-bottom:4px}
+.dash-header p{font-size:.88rem}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:28px}
+.metric-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;transition:var(--transition)}
+.metric-card:hover{border-color:var(--border-accent);transform:translateY(-2px)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.metric-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.metric-change{font-size:.75rem;font-weight:600;padding:3px 7px;border-radius:100px}
+.change-up{color:var(--accent-green);background:rgba(52,211,153,.1)}
+.metric-value{font-family:var(--font-display);font-size:1.9rem;font-weight:800;color:var(--text-primary);margin-bottom:3px}
+.metric-label{font-size:.8rem;color:var(--text-muted)}
+
+/* TABLE */
+.table-container{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.table-header h3{margin:0;font-size:.95rem}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 20px;text-align:left;font-size:.74rem;font-weight:600;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border)}
+td{padding:13px 20px;font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-secondary)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.avatar-cell{display:flex;align-items:center;gap:9px}
+.avatar-circle{width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0}
+
+/* UPLOAD */
+.upload-area{border:2px dashed rgba(56,189,248,.3);border-radius:var(--radius-lg);padding:44px 22px;text-align:center;cursor:pointer;transition:var(--transition);background:rgba(56,189,248,.02)}
+.upload-area:hover,.upload-area.drag-over{border-color:var(--accent-cyan);background:rgba(56,189,248,.06)}
+.upload-icon{font-size:2.8rem;margin-bottom:14px}
+.upload-area h3{margin-bottom:7px}
+.upload-area p{font-size:.86rem;margin-bottom:18px}
+
+/* JOB CARDS */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.job-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;transition:var(--transition);cursor:pointer}
+.job-card:hover{border-color:var(--border-accent);transform:translateY(-3px);box-shadow:var(--shadow-glow)}
+.job-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.job-company-logo{width:42px;height:42px;border-radius:10px;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.job-card h3{font-size:.95rem;margin-bottom:3px}
+.job-meta{font-size:.77rem;color:var(--text-muted)}
+.job-location{font-size:.8rem;color:var(--text-secondary);margin:9px 0}
+.job-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.job-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.salary{font-family:var(--font-display);font-size:.92rem;font-weight:700;color:var(--accent-green)}
+
+/* INTERVIEW */
+.interview-screen{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}
+.interview-top-bar{background:rgba(0,0,0,.3);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.rec-dot{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:#f87171;font-weight:600}
+.rec-dot::before{content:'';width:8px;height:8px;border-radius:50%;background:#f87171;animation:blink 1s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.video-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.video-feed{background:#0a0e1a;border-radius:var(--radius-md);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:.78rem;color:var(--text-muted);border:1px solid var(--border);position:relative}
+.video-feed .avatar-big{font-size:2.2rem;width:54px;height:54px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center}
+.video-label{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.7);padding:2px 7px;border-radius:4px;font-size:.72rem}
+.question-area{padding:14px 18px;border-top:1px solid var(--border)}
+.question-area h4{color:var(--accent-cyan);font-size:.78rem;margin-bottom:7px;font-family:var(--font-body);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.question-area p{font-size:.9rem;color:var(--text-primary);margin-bottom:14px}
+.interview-controls{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 18px 18px;flex-wrap:wrap}
+
+/* SKILL TEST */
+.skill-test-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}
+.test-header{padding:18px 22px;background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(56,189,248,.1));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.test-timer{font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--accent-cyan)}
+.test-body{padding:24px}
+.test-question{font-size:.95rem;margin-bottom:18px;color:var(--text-primary)}
+.test-options{display:flex;flex-direction:column;gap:9px}
+.test-option{padding:13px 16px;border:1px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);font-size:.88rem;color:var(--text-secondary);display:flex;align-items:center;gap:11px}
+.test-option:hover{border-color:var(--accent-cyan);color:var(--text-primary);background:rgba(56,189,248,.04)}
+.test-option.selected{border-color:var(--accent-blue);background:rgba(99,102,241,.1);color:var(--text-primary)}
+.test-option.correct{border-color:var(--accent-green);background:rgba(52,211,153,.08);color:var(--accent-green)}
+.option-letter{width:26px;height:26px;border-radius:50%;border:1px solid;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;flex-shrink:0;border-color:inherit}
+
+/* FOOTER */
+.footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:50px 0 22px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{font-size:.86rem;margin-top:10px;max-width:240px}
+.footer-col h4{font-size:.82rem;font-weight:700;color:var(--text-primary);margin-bottom:14px}
+.footer-col a,.footer-col span{display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:9px;cursor:pointer;transition:var(--transition)}
+.footer-col a:hover,.footer-col span:hover{color:var(--accent-cyan)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:.8rem}
+
+/* PAGE HERO (inner pages) */
+.page-hero{padding:120px 0 70px;background:var(--gradient-hero);position:relative;overflow:hidden;text-align:center}
+.page-hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.1;width:400px;height:400px;top:-200px;left:50%;transform:translateX(-50%);background:var(--accent-cyan)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-feature-list{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.about-feature-item{display:flex;align-items:flex-start;gap:12px}
+.check-icon{width:22px;height:22px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.3);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent-green);flex-shrink:0;margin-top:3px}
+.about-feature-item p{font-size:.88rem}
+.about-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-vis-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;text-align:center;transition:var(--transition)}
+.about-vis-card:hover{border-color:var(--border-accent);transform:translateY(-3px)}
+.about-vis-card:nth-child(2){margin-top:22px}
+.about-vis-card:nth-child(4){margin-top:-22px}
+.about-vis-card .big-icon{font-size:2.2rem;margin-bottom:10px}
+.about-vis-card h4{font-size:.88rem;margin-bottom:5px}
+.about-vis-card p{font-size:.78rem}
+
+/* WORKFLOW */
+.workflow-steps{display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+.step-item{display:grid;grid-template-columns:56px 1fr;gap:22px;padding-bottom:44px}
+.step-item:last-child{padding-bottom:0}
+.step-left{display:flex;flex-direction:column;align-items:center}
+.step-num{width:46px;height:46px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;box-shadow:0 0 0 6px rgba(56,189,248,.1)}
+.step-line{width:2px;flex:1;background:linear-gradient(to bottom,rgba(56,189,248,.4),transparent);margin-top:7px}
+.step-item:last-child .step-line{display:none}
+.step-content{padding-top:9px}
+.step-content h3{margin-bottom:7px}
+.step-content p{font-size:.9rem}
+.step-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+
+/* TAB */
+.tab-nav{display:flex;gap:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-md);padding:4px;margin-bottom:26px;width:fit-content}
+.tab-btn{padding:8px 16px;border:none;background:transparent;color:var(--text-secondary);font-family:var(--font-body);font-size:.86rem;font-weight:600;border-radius:8px;cursor:pointer;transition:var(--transition)}
+.tab-btn.active{background:var(--gradient-accent);color:#fff}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
+.contact-info-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px}
+.contact-info-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+textarea.form-control{resize:vertical;min-height:110px}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:.86rem;box-shadow:0 8px 30px rgba(0,0,0,.4);transform:translateY(80px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1);z-index:9999}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:16px}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .5s ease forwards}
+
+/* UTILITIES */
+.w-full{width:100%}
+.text-center{text-align:center}
+.d-flex{display:flex}
+.align-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-12{gap:12px}
+
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-visual{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media(max-width:700px){
+  .hero-visual{display:none}
+  .hero{text-align:center}
+  .hero-actions{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-desc{margin:0 auto 36px}
+  .features-grid{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .dashboard-main{padding:20px 14px}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .jobs-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .page-nav{display:none}
+}
+  </style>
+</head>
+<body>
+
+<!-- SHARED NAVBAR -->
+<nav class="navbar" id="mainNav">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-icon">🤖</div> HireAI
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nl-home" class="active">Home</a></li>
+      <li><a onclick="showPage('contact')" id="nl-contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  HOME PAGE                                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="page-home" class="page-section visible">
+
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div class="hero-content fade-in">
+        <div class="hero-eyebrow"><span class="dot"></span> Next-Gen AI Hiring Platform</div>
+        <h1 class="hero-title">Hire Smarter with<br/><span class="gradient-text">Agentic AI</span></h1>
+        <p class="hero-desc">Revolutionize your recruitment with autonomous AI agents that screen resumes, conduct intelligent interviews, assess skills, and rank candidates — all without human bias.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showPage('login')">🚀 Start Hiring Free</button>
+          <button class="btn btn-outline btn-lg" onclick="showPage('home')">▶ See How It Works</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-value" data-counter data-target="94" data-suffix="%">94%</span><span class="stat-label">Time Saved</span></div>
+          <div class="stat-item"><span class="stat-value" data-counter data-target="10000" data-suffix="+">10K+</span><span class="stat-label">Screened</span></div>
+          <div class="stat-item"><span class="stat-value" data-counter data-target="99" data-suffix="%">99%</span><span class="stat-label">Accuracy</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="position:relative;">
+        <div class="floating-badge floating-badge-1"><span style="color:var(--accent-green);">●</span><span style="color:var(--text-secondary);">AI Screening Active</span></div>
+        <div class="floating-badge floating-badge-2">🎯 Match Score: <strong style="color:var(--accent-cyan);margin-left:4px;">92%</strong></div>
+        <div class="hero-card-main">
+          <div class="hero-card-header">
+            <div class="ai-avatar">🤖</div>
+            <div><div style="font-weight:600;font-family:var(--font-display);">HireAI Agent</div><div style="font-size:.76rem;color:var(--accent-green);">● Analyzing resume...</div></div>
+            <span class="badge badge-active" style="margin-left:auto;">Live</span>
+          </div>
+          <div style="text-align:center;margin-bottom:14px;">
+            <div class="candidate-score-ring">
+              <svg class="score-ring-svg" width="100" height="100" viewBox="0 0 100 100">
+                <defs><linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#38bdf8"/><stop offset="100%" style="stop-color:#6366f1"/></linearGradient></defs>
+                <circle class="score-ring-bg" cx="50" cy="50" r="40"/><circle class="score-ring-fill" cx="50" cy="50" r="40"/>
+              </svg>
+              <div class="score-center"><div class="score-number">92</div><div style="font-size:.62rem;color:var(--text-muted);">Score</div></div>
+            </div>
+            <div style="font-size:.8rem;color:var(--text-secondary);">Vetri · Full-Stack Dev</div>
+          </div>
+          <div class="mini-card"><div class="mini-card-icon icon-green">✓</div><div class="mini-card-text"><strong>Resume Screened</strong>5 skills matched · 3 years exp</div></div>
+          <div class="mini-card"><div class="mini-card-icon icon-cyan">🧠</div><div class="mini-card-text"><strong>Skill Test Completed</strong>Score: 88/100 · DSA</div></div>
+          <div class="mini-card" style="margin-bottom:0;"><div class="mini-card-icon icon-blue">🎙️</div><div class="mini-card-text"><strong>AI Interview — Scheduled</strong>Tomorrow, 10:00 AM IST</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap;">
+      <span style="font-size:.76rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;">Trusted by</span>
+      <span style="font-family:var(--font-display);font-weight:800;color:var(--text-muted);opacity:.45;font-size:1.05rem;">Google</span>
+      <span style="font-family:var(--font-display);font-weight:800;color:var(--text-muted);opacity:.45;font-size:1.05rem;">Infosys</span>
+      <span style="font-family:var(--font-display);font-weight:800;color:var(--text-muted);opacity:.45;font-size:1.05rem;">TCS</span>
+      <span style="font-family:var(--font-display);font-weight:800;color:var(--text-muted);opacity:.45;font-size:1.05rem;">Wipro</span>
+      <span style="font-family:var(--font-display);font-weight:800;color:var(--text-muted);opacity:.45;font-size:1.05rem;">Microsoft</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-header centered"><span class="section-label">⚡ Core Capabilities</span><h2>Everything to <span class="gradient-text">Hire the Best</span></h2><p>Autonomous AI agents handle your end-to-end hiring pipeline — faster, smarter, bias-free.</p></div>
+      <div class="features-grid">
+        <div class="card"><div class="feature-icon icon-cyan">📄</div><h3>AI Resume Screening</h3><p>NLP-powered parsing extracts skills, experience and education. Ranks candidates in seconds.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+        <div class="card"><div class="feature-icon icon-blue">🎙️</div><h3>AI-Powered Interviews</h3><p>Autonomous agents conduct structured interviews and analyze tone, confidence and depth.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+        <div class="card"><div class="feature-icon icon-green">🧠</div><h3>Adaptive Skill Tests</h3><p>Difficulty adjusts in real-time based on performance. Covers 50+ tech domains.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+        <div class="card"><div class="feature-icon icon-orange">🏆</div><h3>Smart Ranking Engine</h3><p>Multi-dimensional scoring across technical skills, soft skills, and experience fit.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+        <div class="card"><div class="feature-icon icon-pink">📊</div><h3>Analytics Dashboard</h3><p>Real-time insights into your hiring funnel with diversity metrics and drop-off analysis.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+        <div class="card"><div class="feature-icon icon-cyan">🔔</div><h3>Auto Notifications</h3><p>Candidates and recruiters get updates at every hiring stage. Zero manual follow-ups.</p><div style="margin-top:14px;"><a onclick="showPage('home')" style="color:var(--accent-cyan);font-size:.83rem;font-weight:600;cursor:pointer;">Learn more →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header centered"><span class="section-label">🔄 Process</span><h2>Four Steps to Your <span class="gradient-text">Ideal Candidate</span></h2></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+        <div class="text-center" style="padding:22px;"><div style="width:52px;height:52px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin:0 auto 14px;color:#fff;">1</div><h3 style="font-size:.95rem;margin-bottom:7px;">Post a Job</h3><p style="font-size:.83rem;">AI crafts the perfect JD from your requirements.</p></div>
+        <div class="text-center" style="padding:22px;"><div style="width:52px;height:52px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin:0 auto 14px;color:#fff;">2</div><h3 style="font-size:.95rem;margin-bottom:7px;">AI Screens</h3><p style="font-size:.83rem;">Agents parse and rank all resumes within minutes.</p></div>
+        <div class="text-center" style="padding:22px;"><div style="width:52px;height:52px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin:0 auto 14px;color:#fff;">3</div><h3 style="font-size:.95rem;margin-bottom:7px;">Test & Interview</h3><p style="font-size:.83rem;">Shortlisted candidates take tests and AI interviews.</p></div>
+        <div class="text-center" style="padding:22px;"><div style="width:52px;height:52px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin:0 auto 14px;color:#fff;">4</div><h3 style="font-size:.95rem;margin-bottom:7px;">Hire Top Talent</h3><p style="font-size:.83rem;">Review AI-ranked shortlist and make final decisions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div style="background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(99,102,241,.1));border:1px solid var(--border-accent);border-radius:var(--radius-xl);padding:56px;text-align:center;">
+        <span class="section-label">🎓 B.Tech IT Project</span>
+        <h2 style="margin-bottom:14px;">Ready to Transform Your<br/><span class="gradient-text">Hiring Process?</span></h2>
+        <p style="max-width:480px;margin:0 auto 32px;">Cut hiring time by 94% using our Agentic AI platform. Fully autonomous, bias-free, explainable.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="showPage('login')">🚀 Get Started Free</button>
+          <button class="btn btn-outline btn-lg" onclick="showPageGuarded('candidate')">👤 Demo Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="nav-logo" onclick="showPage('home')" style="cursor:pointer;"><div class="logo-icon">🤖</div> HireAI</div><p>Autonomous AI agents for the modern hiring pipeline. B.Tech IT Final Year Project.</p></div>
+        <div class="footer-col"><h4>Dashboards</h4><span onclick="showPageGuarded('candidate')">Candidate</span><span onclick="showPageGuarded('recruiter')">Recruiter</span><span onclick="showPage('login')">Login</span></div>
+        <div class="footer-col"><h4>Contact</h4><span onclick="showPage('contact')">Get in Touch</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b2d6d7dfddf2dadbc0d7d3db9cd6d7c4">[email&#160;protected]</a></span></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 HireAI — Agentic AI Hiring Platform. B.Tech IT Final Year Project.</p><p style="color:var(--accent-cyan);">Angular · Spring Boot · Python AI · MySQL</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  ABOUT PAGE                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="page-login" class="page-section">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 24px 40px;background:var(--gradient-hero);position:relative;overflow:hidden;">
+    <div style="position:absolute;width:500px;height:500px;top:-200px;right:-100px;border-radius:50%;filter:blur(100px);opacity:.12;background:var(--accent-cyan);pointer-events:none;"></div>
+    <div style="position:absolute;width:300px;height:300px;bottom:-100px;left:0;border-radius:50%;filter:blur(100px);opacity:.12;background:var(--accent-blue);pointer-events:none;"></div>
+    <div style="width:100%;max-width:440px;position:relative;z-index:1;">
+      <div class="card" style="padding:38px;">
+        <div style="text-align:center;margin-bottom:28px;">
+          <div style="width:60px;height:60px;background:var(--gradient-accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;box-shadow:0 8px 30px rgba(56,189,248,.3);">🤖</div>
+          <h2 id="loginTitle" style="margin-bottom:5px;">Candidate Login</h2>
+          <p id="loginDesc" style="font-size:.88rem;">Sign in to your candidate dashboard.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;">
+          <button class="role-btn active" onclick="switchRole(this,'student')">👤 Candidate</button>
+          <button class="role-btn" onclick="switchRole(this,'alumni')">👔 Recruiter</button>
+        </div>
+        <div id="loginErr" style="display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);border-radius:8px;padding:10px 14px;margin-bottom:14px;color:#f87171;font-size:.85rem;">❌ Invalid email or password.</div>
+        <form onsubmit="doLogin(event)">
+          <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" id="loginPass" class="form-control" placeholder="••••••••" required /></div>
+          <button type="submit" class="btn btn-primary w-full" style="justify-content:center;padding:13px;margin-top:4px;">🚀 Sign In</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  CANDIDATE DASHBOARD                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="page-candidate" class="page-section">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:24px;padding:0 10px;">
+        <div class="avatar-circle" style="width:40px;height:40px;font-size:.88rem;" id="candAvatarInitials">VE</div>
+        <div><div style="font-weight:600;font-size:.88rem;" id="candSidebarName">Student</div><div style="font-size:.72rem;color:var(--text-muted);">Candidate</div></div>
+      </div>
+      <div class="sidebar-title">Main</div>
+      <div class="sidebar-link active" onclick="showCandSection('overview',this)"><span class="icon">🏠</span> Overview</div>
+      <div class="sidebar-link" onclick="showCandSection('resume',this)"><span class="icon">📄</span> Resume</div>
+      <div class="sidebar-link" onclick="showCandSection('tests',this)"><span class="icon">🧠</span> Skill Tests</div>
+      <div class="sidebar-link" onclick="showCandSection('interview',this)"><span class="icon">🎙️</span> Interviews</div>
+      <div class="sidebar-title">Jobs</div>
+      <div class="sidebar-link" onclick="showCandSection('jobs',this)"><span class="icon">💼</span> Browse Jobs</div>
+      <div class="sidebar-title">Account</div>
+      <div class="sidebar-link" style="color:#f87171;" onclick="showPage('login')"><span class="icon">↩️</span> Logout</div>
+    </aside>
+    <main class="dashboard-main">
+
+      <div id="cand-overview">
+        <div class="dash-header"><div><h2 id="candGreeting">Good morning! 👋</h2><p>Here's your hiring activity overview.</p></div><button class="btn btn-primary" onclick="showCandSection('jobs',null)">🔍 Browse Jobs</button></div>
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-cyan">📋</div><span class="metric-change change-up">+2 new</span></div><div class="metric-value">5</div><div class="metric-label">Applications</div><div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-blue">🧠</div><span class="metric-change change-up">2/5</span></div><div class="metric-value">2</div><div class="metric-label">Tests Done</div><div class="progress-bar"><div class="progress-fill" style="width:40%;background:var(--accent-blue);"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-green">🎙️</div><span class="metric-change change-up">1 today</span></div><div class="metric-value">1</div><div class="metric-label">Interviews</div><div class="progress-bar"><div class="progress-fill" style="width:20%;background:var(--accent-green);"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-orange">🏆</div><span class="metric-change change-up">Top 10%</span></div><div class="metric-value">92%</div><div class="metric-label">Profile Score</div><div class="progress-bar"><div class="progress-fill" style="width:92%;background:var(--accent-orange);"></div></div></div>
+        </div>
+        <div class="table-container">
+          <div class="table-header"><h3>📋 My Applications</h3><span class="badge badge-review">5 Active</span></div>
+          <table><thead><tr><th>Company</th><th>Role</th><th>Stage</th><th>Score</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle">TC</div>TechCorp</div></td><td>Full Stack Dev</td><td><span class="badge badge-active">● Interview Scheduled</span></td><td><strong style="color:var(--accent-cyan);">92%</strong></td><td><button class="btn btn-primary btn-sm" onclick="showCandSection('interview',null);setTimeout(startInterviewWithPermissions,200)">Join Interview</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#34d399,#059669);">IN</div>Infosys</div></td><td>Java Backend</td><td><span class="badge badge-review">AI Screening</span></td><td>--</td><td><button class="btn btn-ghost btn-sm" onclick="viewCandidate('Infosys — Java Backend','You','linear-gradient(135deg,#34d399,#059669)','Java Backend Engineer','Review',0,0,0,0)">View</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#fb923c,#ea580c);">WI</div>Wipro</div></td><td>React Dev</td><td><span class="badge badge-passed">Shortlisted</span></td><td><strong style="color:var(--accent-green);">88%</strong></td><td><button class="btn btn-ghost btn-sm" onclick="showCandSection('tests',null)">Take Test</button></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#6366f1,#4338ca);">GO</div>Google</div></td><td>SWE Intern</td><td><span class="badge badge-failed">Not Selected</span></td><td><strong style="color:#f87171;">64%</strong></td><td><button class="btn btn-ghost btn-sm" onclick="openFeedback('Google — SWE Intern','SWE Intern',64,'Pending')">Feedback</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div id="cand-resume" style="display:none;">
+        <div class="dash-header"><div><h2>📄 My Resume</h2><p>Upload your latest resume for AI-powered analysis.</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;">
+          <div>
+            <div class="upload-area" id="uploadBox" onclick="document.getElementById('rFile').click()">
+              <input type="file" id="rFile" accept=".pdf,.docx" style="display:none;" onchange="handleUpload(this)"/>
+              <div class="upload-icon">📁</div>
+              <h3>Drag & Drop Resume</h3>
+              <p>PDF or DOCX · Max 5MB</p>
+              <button class="btn btn-primary" type="button">Browse Files</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:18px;">📊 Resume Analysis</h3>
+            <div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Overall</span><strong style="color:var(--accent-cyan);">92%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div></div>
+            <div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Skills</span><strong style="color:var(--accent-green);">88%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:88%;background:var(--accent-green);"></div></div></div>
+            <div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Experience</span><strong style="color:var(--accent-orange);">76%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:76%;background:var(--accent-orange);"></div></div></div>
+            <div style="padding-top:14px;border-top:1px solid var(--border);"><div style="font-size:.76rem;font-weight:600;color:var(--text-muted);margin-bottom:9px;">DETECTED SKILLS</div><div style="display:flex;flex-wrap:wrap;gap:5px;"><span class="tag tag-cyan">React</span><span class="tag tag-blue">Spring Boot</span><span class="tag tag-green">MySQL</span><span class="tag tag-cyan">REST API</span><span class="tag tag-orange">Docker</span><span class="tag tag-blue">TypeScript</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cand-tests" style="display:none;">
+        <div class="dash-header"><div><h2>🧠 Skill Tests</h2><p>Complete pending tests to improve your standing.</p></div></div>
+
+        <!-- Test listing -->
+        <div id="testListing">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;">
+            <div class="card" style="border-color:rgba(251,146,60,.3);"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span class="badge badge-pending">⏳ Pending</span><span style="font-size:.78rem;color:var(--text-muted);">Wipro · React</span></div><h3 style="margin-bottom:7px;">React &amp; Frontend</h3><p style="font-size:.83rem;">20 questions · 44 min · Aptitude &amp; Reasoning</p><div style="margin-top:18px;display:flex;gap:9px;"><button class="btn btn-primary" onclick="startSkillTest()">Start Test 🚀</button></div></div>
+            <div class="card" style="border-color:rgba(52,211,153,.3);"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span class="badge badge-passed">✓ Completed</span><span style="font-size:.78rem;color:var(--text-muted);">TechCorp</span></div><h3 style="margin-bottom:7px;">DSA &amp; Algorithms</h3><p style="font-size:.83rem;">Score: <strong style="color:var(--accent-cyan);">88/100</strong> · 38/45 min used</p><div style="margin-top:18px;"><button class="btn btn-outline btn-sm">View Report</button></div></div>
+            <div class="card" style="border-color:rgba(99,102,241,.3);grid-column:1/-1;"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span class="badge badge-pending">⏳ Pending</span><span style="font-size:.78rem;color:var(--text-muted);">Infosys · Verbal</span></div><h3 style="margin-bottom:7px;">🧠 Blood Relations &amp; English Grammar</h3><p style="font-size:.83rem;">20 questions · 30 min · Blood Relations &amp; Grammar</p><div style="margin-top:18px;display:flex;gap:9px;"><button class="btn btn-primary" onclick="startBGTest()"  style="background:linear-gradient(135deg,#6366f1,#4338ca);">Start Test 🚀</button></div></div>
+          </div>
+        </div>
+
+        <!-- Live test card (hidden until Start clicked) -->
+        <div id="liveTestCard" style="display:none;">
+          <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+            <!-- Small video proctoring feed -->
+            <div style="position:relative;width:160px;height:120px;border-radius:12px;overflow:hidden;background:#0d1321;border:1px solid var(--border);flex-shrink:0;">
+              <video id="testProctoringVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;display:none;"></video>
+              <div id="testCamPlaceholder" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:2rem;">📷</div>
+              <div style="position:absolute;bottom:5px;left:7px;font-size:.65rem;color:rgba(255,255,255,.6);">Proctoring</div>
+              <div id="testProctoringStatus" style="position:absolute;top:5px;right:7px;font-size:.65rem;font-weight:700;color:var(--accent-green);display:none;">● REC</div>
+            </div>
+            <div class="skill-test-card" style="flex:1;min-width:300px;">
+              <div class="test-header"><div><div style="font-size:.72rem;color:var(--text-muted);font-weight:600;margin-bottom:3px;" id="testQNum">Aptitude · Q1/20</div><div style="font-family:var(--font-display);font-weight:700;">Aptitude Assessment</div></div><div style="display:flex;align-items:center;gap:10px;"><span id="testViolationBadge" style="font-size:.72rem;color:#f87171;font-weight:700;display:none;">⚠️ <span id="testViolationCount">0</span>/3</span><div class="test-timer" id="candTestTimer">44:00</div></div></div>
+              <div class="test-body">
+                <p class="test-question" id="testQText"></p>
+                <div class="test-options" id="testOptions"></div>
+              </div>
+              <div style="padding:0 22px 18px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.8rem;color:var(--text-muted);" id="testScore">Score: 0/0</span><button class="btn btn-primary btn-sm" onclick="bgTestActive ? nextBGQuestion() : nextTestQuestion()">Next →</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <div id="cand-interview" style="display:none;">
+        <div class="dash-header"><div><h2>🎙️ AI Interviews</h2><p>Upcoming and past interview sessions.</p></div></div>
+        <div class="card" style="border-color:rgba(56,189,248,.3);margin-bottom:20px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div><span class="badge badge-active" style="margin-bottom:10px;">🔔 Upcoming</span><h3>TechCorp — Full Stack Interview</h3><p style="font-size:.86rem;margin-top:5px;">📅 Tomorrow · 10:00 AM IST · ~45 min</p></div>
+            <button class="btn btn-primary" onclick="startInterviewWithPermissions()">Join Interview 🎙️</button>
+          </div>
+        </div>
+        <div id="liveInterview" style="display:none;" class="interview-screen">
+          <div class="interview-top-bar"><div style="display:flex;align-items:center;gap:8px;"><span class="rec-dot">REC</span><span style="font-size:.78rem;color:var(--text-muted);">TechCorp · Full Stack</span></div><span style="font-size:.78rem;color:var(--text-muted);" id="elapsed">00:00</span></div>
+          <div class="video-area">
+            <div class="video-feed" style="position:relative;">
+              <video id="candidateVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:none;"></video>
+              <canvas id="faceCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:12px;pointer-events:none;display:none;"></canvas>
+              <div id="camPlaceholder"><div class="avatar-big">👤</div></div>
+              <div style="font-size:.76rem;color:var(--text-muted);">You</div>
+              <div class="video-label" id="interviewCandName">Student</div>
+            </div>
+            <div class="video-feed"><div class="avatar-big" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">🤖</div><div style="font-size:.76rem;color:var(--text-muted);">AI Interviewer</div><div class="video-label">HireAI Agent</div></div>
+          </div>
+          <div class="question-area">
+            <h4 class="question-category" id="intQCategory">Technical</h4>
+            <p class="question-text" id="intQText">Explain the difference between SQL and NoSQL databases. When would you choose one over the other?</p>
+            <div style="padding:0 18px 12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;">🎙️ Your Answer</span>
+                <span id="speechStatus" style="font-size:.7rem;color:var(--accent-green);font-weight:600;display:none;">● Listening...</span>
+              </div>
+              <textarea id="answerText" class="form-control" rows="4" placeholder="Start speaking — your answer will appear here automatically..." style="resize:vertical;font-size:.88rem;line-height:1.6;"></textarea>
+            </div>
+            <div class="interview-controls">
+              <button id="micBtn" class="btn btn-ghost btn-sm" onclick="toggleMic()">🎤 Mute</button>
+              <button id="camBtn" class="btn btn-ghost btn-sm" onclick="toggleCam()">📷 Stop Video</button>
+              <button class="btn btn-outline btn-sm" onclick="nextQuestion()">Next ➡️</button>
+              <button class="btn btn-sm" style="background:rgba(248,113,113,.15);color:#f87171;border:1px solid rgba(248,113,113,.3);" onclick="endInterview()">End</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cand-jobs" style="display:none;">
+        <div class="dash-header"><div><h2>💼 Job Listings</h2><p>AI-matched jobs for your profile.</p></div><input type="text" class="form-control" placeholder="🔍 Search..." style="width:200px;" oninput="renderCandJobs(this.value)" /></div>
+        <div class="jobs-grid" id="candJobsGrid"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  RECRUITER DASHBOARD                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="page-recruiter" class="page-section">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:24px;padding:0 10px;">
+        <div class="avatar-circle" id="recSidebarInitials" style="width:40px;height:40px;font-size:.88rem;background:linear-gradient(135deg,#6366f1,#4338ca);">HR</div>
+        <div><div style="font-weight:600;font-size:.88rem;" id="recSidebarName">Recruiter</div><div style="font-size:.72rem;color:var(--text-muted);">HR Manager</div></div>
+      </div>
+      <div class="sidebar-title">Recruitment</div>
+      <div class="sidebar-link active" onclick="showRecSection('roverview',this)"><span class="icon">📊</span> Overview</div>
+      <div class="sidebar-link" onclick="showRecSection('rpostjob',this)"><span class="icon">📝</span> Post a Job</div>
+      <div class="sidebar-link" onclick="showRecSection('rcandidates',this)"><span class="icon">👥</span> Job Applications <span id="recNewAppBadge" style="display:none;background:var(--accent-cyan);color:#080c14;font-size:.65rem;font-weight:800;padding:1px 6px;border-radius:100px;margin-left:4px;"></span></div>
+      <div class="sidebar-link" onclick="showRecSection('rranking',this)"><span class="icon">🏆</span> Rankings</div>
+      <div class="sidebar-title">Account</div>
+      <div class="sidebar-link" style="color:#f87171;" onclick="showPage('login')"><span class="icon">↩️</span> Logout</div>
+    </aside>
+    <main class="dashboard-main">
+
+      <div id="rec-roverview">
+        <div class="dash-header"><div><h2>Recruiter Dashboard 👔</h2><p>Manage your hiring pipeline with autonomous AI.</p></div><button class="btn btn-primary" onclick="showRecSection('rpostjob',null)">+ Post New Job</button></div>
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-cyan">💼</div><span class="metric-change change-up">3 active</span></div><div class="metric-value">3</div><div class="metric-label">Active Jobs</div><div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-blue">👥</div><span class="metric-change change-up" id="recNewAppLabel">+0 new</span></div><div class="metric-value" id="recTotalApplicants">0</div><div class="metric-label">Total Applicants</div><div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--accent-blue);"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-green">✓</div><span class="metric-change change-up">AI ranked</span></div><div class="metric-value">12</div><div class="metric-label">Shortlisted</div><div class="progress-bar"><div class="progress-fill" style="width:25%;background:var(--accent-green);"></div></div></div>
+          <div class="metric-card"><div class="metric-top"><div class="metric-icon icon-orange">⏱️</div><span class="metric-change change-up">94% saved</span></div><div class="metric-value">4h</div><div class="metric-label">Avg Screen Time</div><div class="progress-bar"><div class="progress-fill" style="width:94%;background:var(--accent-orange);"></div></div></div>
+        </div>
+        <div class="table-container">
+          <div class="table-header"><h3>🤖 AI-Screened — Latest</h3><button class="btn btn-outline btn-sm" onclick="showRecSection('rranking',null)">All Rankings</button></div>
+          <table><thead><tr><th>Candidate</th><th>Role</th><th>Resume</th><th>Test</th><th>Interview</th><th>Final</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle">VE</div>Vetri</div></td><td>Full Stack</td><td><strong style="color:var(--accent-green);">92%</strong></td><td><strong style="color:var(--accent-green);">88%</strong></td><td><strong style="color:var(--accent-green);">91%</strong></td><td><strong style="color:var(--accent-cyan);">90%</strong></td><td><span class="badge badge-passed">Shortlisted</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#34d399,#059669);">TE</div>Teena</div></td><td>Backend</td><td>88%</td><td>91%</td><td>85%</td><td><strong>88%</strong></td><td><span class="badge badge-passed">Shortlisted</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#fb923c,#ea580c);">AA</div>Aashika</div></td><td>Full Stack</td><td>85%</td><td>82%</td><td>87%</td><td>85%</td><td><span class="badge badge-passed">Shortlisted</span></td></tr>
+            <tr><td><div class="avatar-cell"><div class="avatar-circle">AK</div>Akash</div></td><td>React</td><td>72%</td><td>68%</td><td>--</td><td>70%</td><td><span class="badge badge-pending">Pending</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div id="rec-rpostjob" style="display:none;">
+        <div class="dash-header"><div><h2>📝 Post a New Job</h2><p>AI auto-generates JD and screens candidates immediately.</p></div></div>
+        <div class="card" style="max-width:660px;padding:32px;">
+          <h3 style="margin-bottom:22px;">Job Details</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group" style="grid-column:1/-1;"><label>Job Title *</label><input id="jobTitle" type="text" class="form-control" value="Full Stack Developer" /></div>
+            <div class="form-group"><label>Department</label><select id="jobDept" class="form-control"><option>Engineering</option><option>Product</option><option>Data Science</option></select></div>
+            <div class="form-group"><label>Experience</label><select id="jobExp" class="form-control"><option>0-1 yrs</option><option selected>2-4 yrs</option><option>5-8 yrs</option></select></div>
+            <div class="form-group"><label>Location</label><input id="jobLocation" type="text" class="form-control" value="Bangalore, India" /></div>
+            <div class="form-group"><label>Salary Range (LPA)</label><input id="jobSalary" type="text" class="form-control" value="15-22" /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>Required Skills</label><input id="jobSkills" type="text" class="form-control" value="React, Spring Boot, MySQL, REST APIs, TypeScript, Docker" /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>Job Description</label><textarea id="jobDesc" class="form-control">We're looking for a passionate Full Stack Developer to join our team, building scalable web applications using React and Java Spring Boot...</textarea></div>
+          </div>
+          <div style="margin-top:8px;padding:14px;background:rgba(56,189,248,.06);border-radius:var(--radius-md);border:1px solid rgba(56,189,248,.2);">
+            <div style="font-size:.78rem;color:var(--accent-cyan);font-weight:600;margin-bottom:8px;">🤖 AI Scoring Weights</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:.83rem;">
+              <div><label style="display:block;color:var(--text-muted);margin-bottom:5px;font-size:.76rem;">Resume 30%</label><input type="range" style="width:100%;accent-color:var(--accent-cyan);" value="30" /></div>
+              <div><label style="display:block;color:var(--text-muted);margin-bottom:5px;font-size:.76rem;">Test 35%</label><input type="range" style="width:100%;accent-color:var(--accent-blue);" value="35" /></div>
+              <div><label style="display:block;color:var(--text-muted);margin-bottom:5px;font-size:.76rem;">Interview 35%</label><input type="range" style="width:100%;accent-color:var(--accent-green);" value="35" /></div>
+            </div>
+          </div>
+          <div style="margin-top:22px;display:flex;gap:11px;"><button class="btn btn-primary btn-lg" onclick="postJob()">🚀 Post Job & Activate AI</button><button class="btn btn-outline" onclick="showToast('Draft saved!','💾')">Save Draft</button></div>
+        </div>
+      </div>
+
+      <div id="rec-rcandidates" style="display:none;">
+        <div class="dash-header"><div><h2>👥 Job Applications</h2><p>Browse and filter all applicants across your job postings.</p></div><input type="text" class="form-control" placeholder="🔍 Search..." style="width:200px;" oninput="renderRecCandidates(this.value)" /></div>
+        <div class="table-container">
+          <div class="table-header"><h3>Jobs Applied by Candidates</h3><span class="badge badge-active" id="recCandCount">0 total</span></div>
+          <table><thead><tr><th>Candidate</th><th>Applied For</th><th>Resume</th><th>Test</th><th>Interview</th><th>Final</th><th>Action</th></tr></thead>
+          <tbody id="recCandTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <div id="rec-rranking" style="display:none;">
+        <div class="dash-header"><div><h2>🏆 Candidate Rankings</h2><p>AI-ranked leaderboard with explainable scores.</p></div><button class="btn btn-outline btn-sm" onclick="showToast('Shortlist exported as CSV!','📊')">Export CSV</button></div>
+        <div class="table-container">
+          <div class="table-header"><h3>Leaderboard — Full Stack Developer</h3><span class="badge badge-active">12 candidates</span></div>
+          <table><thead><tr><th>Rank</th><th>Candidate</th><th>Resume</th><th>Skill Test</th><th>Interview</th><th>Overall</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--accent-cyan);">#1 🥇</strong></td><td><div class="avatar-cell"><div class="avatar-circle">VE</div><div><div style="font-weight:600;">Vetri</div><div style="font-size:.72rem;color:var(--text-muted);">3 yrs exp</div></div></div></td><td><strong style="color:var(--accent-green);">92%</strong></td><td>88%</td><td>91%</td><td><strong style="color:var(--accent-cyan);font-size:1.05rem;">90%</strong></td><td><span class="badge badge-passed">Shortlisted</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="sendOffer(this)">Send Offer</button><button class="btn btn-outline btn-sm" onclick="viewCandidate('Vetri','VE','linear-gradient(135deg,#38bdf8,#6366f1)','Full Stack Developer','Shortlisted',92,88,91,90)">View</button><button class="btn btn-ghost btn-sm" onclick="openFeedback('Vetri','Full Stack Developer',90,'Shortlisted')">Feedback</button></td></tr>
+            <tr><td><strong>#2 🥈</strong></td><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#34d399,#059669);">TE</div><div><div style="font-weight:600;">Teena</div></div></div></td><td>88%</td><td>91%</td><td>85%</td><td><strong>88%</strong></td><td><span class="badge badge-passed">Shortlisted</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="sendOffer(this)">Send Offer</button><button class="btn btn-outline btn-sm" onclick="viewCandidate('Teena','TE','linear-gradient(135deg,#34d399,#059669)','Full Stack Developer','Shortlisted',88,91,85,88)">View</button><button class="btn btn-ghost btn-sm" onclick="openFeedback('Teena','Full Stack Developer',88,'Shortlisted')">Feedback</button></td></tr>
+            <tr><td>#3 🥉</td><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#fb923c,#ea580c);">AA</div><div><div style="font-weight:600;">Aashika</div></div></div></td><td>85%</td><td>82%</td><td>87%</td><td>85%</td><td><span class="badge badge-passed">Shortlisted</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm">Schedule</button><button class="btn btn-outline btn-sm" onclick="viewCandidate('Aashika','AA','linear-gradient(135deg,#fb923c,#ea580c)','Full Stack Developer','Shortlisted',85,82,87,85)">View</button><button class="btn btn-ghost btn-sm" onclick="openFeedback('Aashika','Full Stack Developer',85,'Shortlisted')">Feedback</button></td></tr>
+            <tr><td>#4</td><td><div class="avatar-cell"><div class="avatar-circle" style="background:linear-gradient(135deg,#f472b6,#be185d);">NA</div><div><div style="font-weight:600;">Nandhini</div></div></div></td><td>80%</td><td>78%</td><td>83%</td><td>80%</td><td><span class="badge badge-review">Review</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="viewCandidate('Nandhini','NA','linear-gradient(135deg,#f472b6,#be185d)','Full Stack Developer','Review',80,78,83,80)">View</button><button class="btn btn-ghost btn-sm" onclick="openFeedback('Nandhini','Full Stack Developer',80,'Review')">Feedback</button><button class="btn btn-ghost btn-sm" onclick="openRemind('Nandhini')">Remind</button></td></tr>
+            <tr><td>#5</td><td><div class="avatar-cell"><div class="avatar-circle">AK</div><div><div style="font-weight:600;">Akash</div></div></div></td><td>72%</td><td>68%</td><td>--</td><td>70%</td><td><span class="badge badge-pending">Pending</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="viewCandidate('Akash','AK','linear-gradient(135deg,#38bdf8,#6366f1)','Full Stack Developer','Pending',72,68,0,70)">View</button><button class="btn btn-ghost btn-sm" onclick="openFeedback('Akash','Full Stack Developer',70,'Pending')">Feedback</button><button class="btn btn-ghost btn-sm" onclick="openRemind('Akash')">Remind</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ── Candidate View Modal ──────────────────────────────── -->
+<div id="candidateViewModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(56,189,248,0.25);border-radius:24px;padding:36px;max-width:480px;width:90%;box-shadow:0 24px 70px rgba(0,0,0,0.6);position:relative;">
+    <button onclick="document.getElementById('candidateViewModal').style.display='none'" style="position:absolute;top:16px;right:18px;background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;">✕</button>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+      <div id="cvmAvatar" class="avatar-circle" style="width:52px;height:52px;font-size:1rem;flex-shrink:0;"></div>
+      <div>
+        <div id="cvmName" style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--text-primary);"></div>
+        <div id="cvmRole" style="font-size:.8rem;color:var(--text-muted);margin-top:2px;"></div>
+      </div>
+      <span id="cvmStatus" class="badge" style="margin-left:auto;"></span>
+    </div>
+    <div style="margin-bottom:22px;">
+      <div style="font-size:.72rem;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;">📊 Score Breakdown</div>
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.83rem;">
+          <span style="color:var(--text-secondary);">Resume Match</span>
+          <strong id="cvmResume" style="color:var(--accent-green);"></strong>
+        </div>
+        <div class="progress-bar"><div id="cvmResumeBar" class="progress-fill" style="background:var(--accent-green);transition:width 0.8s ease;"></div></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.83rem;">
+          <span style="color:var(--text-secondary);">Skill Test</span>
+          <strong id="cvmTest" style="color:var(--accent-blue);"></strong>
+        </div>
+        <div class="progress-bar"><div id="cvmTestBar" class="progress-fill" style="background:var(--accent-blue);transition:width 0.8s ease 0.1s;"></div></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.83rem;">
+          <span style="color:var(--text-secondary);">Interview</span>
+          <strong id="cvmInterview" style="color:var(--accent-orange);"></strong>
+        </div>
+        <div class="progress-bar"><div id="cvmInterviewBar" class="progress-fill" style="background:var(--accent-orange);transition:width 0.8s ease 0.2s;"></div></div>
+      </div>
+      <div style="margin-top:16px;padding:12px 16px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.85rem;color:var(--text-secondary);">Overall Score</span>
+        <strong id="cvmOverall" style="font-family:var(--font-display);font-size:1.4rem;color:var(--accent-cyan);"></strong>
+      </div>
+    </div>
+    <button onclick="document.getElementById('candidateViewModal').style.display='none'" style="width:100%;padding:12px;background:var(--gradient-accent);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem;">Close</button>
+  </div>
+</div>
+
+<!-- ── Remind Modal ───────────────────────────────────────── -->
+<div id="remindModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(56,189,248,0.25);border-radius:24px;padding:36px;max-width:460px;width:90%;box-shadow:0 24px 70px rgba(0,0,0,0.6);position:relative;">
+    <button onclick="document.getElementById('remindModal').style.display='none'" style="position:absolute;top:16px;right:18px;background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;">✕</button>
+    <div style="font-size:2rem;margin-bottom:10px;">🔔</div>
+    <h3 style="margin-bottom:4px;">Send Reminder to <span id="remindCandName" style="color:var(--accent-cyan);"></span></h3>
+    <p style="font-size:.85rem;margin-bottom:20px;">Select what to remind the candidate about and add a custom message.</p>
+    <div style="margin-bottom:16px;">
+      <label style="display:block;font-size:.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Reminder Type</label>
+      <div style="display:flex;gap:10px;">
+        <label style="flex:1;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:.88rem;transition:.2s;">
+          <input type="radio" name="remindType" value="Skill Test" style="accent-color:var(--accent-cyan);"> 🧠 Skill Test
+        </label>
+        <label style="flex:1;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:.88rem;transition:.2s;">
+          <input type="radio" name="remindType" value="Interview" style="accent-color:var(--accent-cyan);"> 🎙️ Interview
+        </label>
+      </div>
+    </div>
+    <div style="margin-bottom:20px;">
+      <label style="display:block;font-size:.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:7px;">Custom Message (optional)</label>
+      <textarea id="remindMsg" class="form-control" rows="3" placeholder="e.g. Please complete your pending skill test by tomorrow 5 PM..."></textarea>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="document.getElementById('remindModal').style.display='none'" class="btn btn-outline" style="flex:1;">Cancel</button>
+      <button onclick="sendReminder()" class="btn btn-primary" style="flex:1;">🔔 Send Reminder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Feedback Modal ─────────────────────────────────────── -->
+<div id="feedbackModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(99,102,241,0.3);border-radius:24px;padding:36px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,0.6);position:relative;">
+    <button onclick="document.getElementById('feedbackModal').style.display='none'" style="position:absolute;top:16px;right:18px;background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;">✕</button>
+    <div style="font-size:2rem;margin-bottom:10px;">📋</div>
+    <h3 style="margin-bottom:4px;">Performance Feedback</h3>
+    <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:20px;" id="fbSubtitle"></p>
+    <!-- Auto-generated feedback -->
+    <div id="fbPositive" style="padding:14px 16px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25);border-radius:12px;margin-bottom:12px;">
+      <div style="font-size:.75rem;font-weight:700;color:var(--accent-green);margin-bottom:7px;">✅ Positive Feedback</div>
+      <p id="fbPositiveText" style="font-size:.85rem;line-height:1.65;margin:0;"></p>
+    </div>
+    <div id="fbNegative" style="padding:14px 16px;background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.25);border-radius:12px;margin-bottom:20px;">
+      <div style="font-size:.75rem;font-weight:700;color:#f87171;margin-bottom:7px;">⚠️ Areas to Improve</div>
+      <p id="fbNegativeText" style="font-size:.85rem;line-height:1.65;margin:0;"></p>
+    </div>
+    <button onclick="document.getElementById('feedbackModal').style.display='none'" class="btn btn-primary" style="width:100%;justify-content:center;">Done</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  CONTACT PAGE                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page-section">
+  <div class="page-hero"><div class="page-hero-orb"></div><div class="container"><span class="section-label">📬 Contact</span><h1>Get In <span class="gradient-text">Touch</span></h1><p style="max-width:480px;margin:14px auto 0;">Questions about the project, demo requests, or collaboration inquiries — we'd love to hear from you.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h2 style="margin-bottom:7px;">Let's <span class="gradient-text">Talk</span></h2>
+          <p style="margin-bottom:36px;">Whether you're a recruiter, evaluator, or fellow developer — reach out!</p>
+          <div class="contact-info-item"><div class="contact-info-icon icon-cyan">📧</div><div><h4 style="margin-bottom:3px;">Email</h4><p style="font-size:.86rem;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2f4b4a42406f47465d4a4e46014b4a59">[email&#160;protected]</a></p></div></div>
+          <div class="contact-info-item"><div class="contact-info-icon icon-blue">📍</div><div><h4 style="margin-bottom:3px;">Institution</h4><p style="font-size:.86rem;">Dept. of Information Technology · B.Tech 2025</p></div></div>
+          <div class="contact-info-item"><div class="contact-info-icon icon-green">💻</div><div><h4 style="margin-bottom:3px;">GitHub</h4><p style="font-size:.86rem;">github.com/hireai-platform</p></div></div>
+          <div style="margin-top:28px;background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(99,102,241,.08));border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:22px;">
+            <div style="font-size:.72rem;font-weight:700;color:var(--accent-cyan);margin-bottom:11px;text-transform:uppercase;letter-spacing:.1em;">🎓 Project Info</div>
+            <div style="font-size:.8rem;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;gap:12px;"><span style="color:var(--text-muted);font-weight:600;min-width:80px;">Project</span><span style="color:var(--text-secondary);">Agentic AI Hiring Platform</span></div>
+              <div style="display:flex;gap:12px;"><span style="color:var(--text-muted);font-weight:600;min-width:80px;">Course</span><span style="color:var(--text-secondary);">B.Tech IT, 4th Year</span></div>
+              <div style="display:flex;gap:12px;"><span style="color:var(--text-muted);font-weight:600;min-width:80px;">Stack</span><span style="color:var(--text-secondary);">Angular · Spring Boot · Python · MySQL</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:36px;">
+          <h3 style="margin-bottom:7px;">Send a Message</h3>
+          <p style="font-size:.86rem;margin-bottom:24px;">Fill out the form and we'll respond promptly.</p>
+          <form onsubmit="submitContact(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="form-group"><label>First Name</label><input type="text" class="form-control" placeholder="Rahul" required /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" class="form-control" placeholder="Sharma" required /></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" class="form-control" placeholder="you@example.com" required /></div>
+            <div class="form-group"><label>Subject</label><select class="form-control"><option>Demo Request</option><option>Collaboration</option><option>Technical Question</option><option>College Evaluation</option></select></div>
+            <div class="form-group"><label>Message</label><textarea class="form-control" placeholder="Tell us about your inquiry..." required></textarea></div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;padding:13px;margin-top:6px;" id="contactSubmitBtn">📬 Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--bg-secondary);border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header centered"><span class="section-label">❓ FAQ</span><h2>Common <span class="gradient-text">Questions</span></h2></div>
+      <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+        <div class="card"><h4 style="margin-bottom:7px;">Is this a real production app?</h4><p style="font-size:.86rem;">This is a B.Tech final year project. The frontend is fully functional; the AI backend is implemented as a prototype using Python + Spring Boot.</p></div>
+        <div class="card"><h4 style="margin-bottom:7px;">What AI models are used?</h4><p style="font-size:.86rem;">HuggingFace BERT for NLP resume parsing, scikit-learn for scoring models, and OpenAI's API for dynamic interview question generation.</p></div>
+        <div class="card"><h4 style="margin-bottom:7px;">Can I run this locally?</h4><p style="font-size:.86rem;">Yes! The project is Dockerized. Clone the repo, run <code style="background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;font-family:monospace;">docker-compose up</code>, and access the Angular frontend at localhost:4200.</p></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="nav-logo"><div class="logo-icon">🤖</div> HireAI</div><p>Autonomous AI agents for the modern hiring pipeline.</p></div><div class="footer-col"><h4>Dashboards</h4><span onclick="showPageGuarded('candidate')">Candidate</span><span onclick="showPageGuarded('recruiter')">Recruiter</span></div><div class="footer-col"><h4>Links</h4><span>GitHub Repo</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ddb9b8b0b29db5b4afb8bcb4f3b9b8ab">[email&#160;protected]</a></span></div></div><div class="footer-bottom"><p>© 2025 HireAI — B.Tech IT Final Year Project.</p><p style="color:var(--accent-cyan);">Angular · Spring Boot · Python AI · MySQL</p></div></div></footer>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── Page navigation ──────────────────────────────────────
+const pages = ['home','login','candidate','recruiter','contact'];
+const navMap = {home:'nl-home',contact:'nl-contact'};
+
+function showPage(name) {
+  pages.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if(el) el.classList.toggle('visible', p===name);
+  });
+  document.querySelectorAll('.pnav-btn').forEach(b => b.classList.remove('active'));
+  const pnBtns = document.querySelectorAll('.pnav-btn');
+  pnBtns.forEach(b => { if(b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+name+"'")) b.classList.add('active'); });
+  Object.keys(navMap).forEach(k => {
+    const el = document.getElementById(navMap[k]);
+    if(el) el.classList.toggle('active', k===name);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  // reinit observers
+  setTimeout(() => {
+    document.querySelectorAll('[data-counter]').forEach(el => {
+      if(!el.dataset.counted) { el.dataset.counted='1'; animateCounter(el,parseInt(el.dataset.target),el.dataset.suffix||''); }
+    });
+    initTestOptions();
+    initTabBtns();
+  }, 50);
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 20));
+
+// ── Candidate dashboard sections ─────────────────────────
+function showCandSection(name, el) {
+  ['cand-overview','cand-resume','cand-tests','cand-interview','cand-jobs'].forEach(id => {
+    const s = document.getElementById(id);
+    if(s) s.style.display = id === 'cand-'+name ? 'block' : 'none';
+  });
+  document.querySelectorAll('#page-candidate .sidebar-link').forEach(l => l.classList.remove('active'));
+  if(el) el.classList.add('active');
+  // Always reset test to listing view when navigating to tests tab
+  if(name === 'tests') {
+    const listing = document.getElementById('testListing');
+    const liveCard = document.getElementById('liveTestCard');
+    if(listing) listing.style.display = 'block';
+    if(liveCard) liveCard.style.display = 'none';
+    initSkillTest();
+  }
+  if(name === 'jobs') { renderCandJobs(); }
+}
+
+// ── Recruiter dashboard sections ─────────────────────────
+function showRecSection(name, el) {
+  ['rec-roverview','rec-rpostjob','rec-rcandidates','rec-rranking'].forEach(id => {
+    const s = document.getElementById(id);
+    if(s) s.style.display = id==='rec-'+name ? 'block' : 'none';
+  });
+  document.querySelectorAll('#page-recruiter .sidebar-link').forEach(l => l.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(name === 'rcandidates') renderRecCandidates();
+}
+
+// ── Counters ─────────────────────────────────────────────
+function animateCounter(el, target, suffix='') {
+  let start = 0, s0 = null;
+  const step = ts => {
+    if(!s0) s0=ts;
+    const prog = Math.min((ts-s0)/2000,1);
+    const e = 1-Math.pow(1-prog,3);
+    el.textContent = Math.round(e*target)+suffix;
+    if(prog<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── Tabs ─────────────────────────────────────────────────
+function initTabBtns() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      const group = btn.dataset.tabGroup;
+      const target = btn.dataset.tab;
+      document.querySelectorAll(`[data-tab-group="${group}"]`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[data-tab-panel="${group}"]`).forEach(p => {
+        p.classList.toggle('active', p.dataset.panel===target);
+      });
+    };
+  });
+}
+
+// ── Test options ─────────────────────────────────────────
+function initTestOptions() {
+  document.querySelectorAll('.test-option').forEach(opt => {
+    opt.onclick = function() {
+      const grp = this.closest('.test-options');
+      grp.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected','correct'));
+      this.classList.add('selected');
+      if(this.dataset.correct==='true') {
+        setTimeout(() => { this.classList.remove('selected'); this.classList.add('correct'); showToast('Correct! +10 points','⭐'); },300);
+      }
+    };
+  });
+}
+
+// ── Timer ────────────────────────────────────────────────
+let candTimerInterval, candSecs=2640;
+function startCandTimer() {
+  if(candTimerInterval) return;
+  const el = document.getElementById('candTestTimer');
+  if(!el) return;
+  candTimerInterval = setInterval(() => {
+    candSecs--;
+    el.textContent = `${String(Math.floor(candSecs/60)).padStart(2,'0')}:${String(candSecs%60).padStart(2,'0')}`;
+  },1000);
+}
+
+let featTimerSecs=1665;
+setInterval(()=>{
+  featTimerSecs--;
+  const el=document.getElementById('featTestTimer');
+  if(el) el.textContent=`${String(Math.floor(featTimerSecs/60)).padStart(2,'0')}:${String(featTimerSecs%60).padStart(2,'0')}`;
+},1000);
+
+// ── Interview timer ──────────────────────────────────────
+let intSec=0, intInterval;
+function startIntTimer() {
+  if(intInterval) return;
+  intInterval = setInterval(()=>{
+    intSec++;
+    const el=document.getElementById('elapsed');
+    if(el) el.textContent=`${String(Math.floor(intSec/60)).padStart(2,'0')}:${String(intSec%60).padStart(2,'0')}`;
+  },1000);
+}
+
+// ── Toast ────────────────────────────────────────────────
+function showToast(msg, icon='✅') {
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div'); t.className='toast';
+  t.innerHTML=`<span class="toast-icon">${icon}</span><span>${msg}</span>`;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3000);
+}
+
+// ── Speech Recognition ────────────────────────────────────
+let speechRecognition = null;
+let speechRunning = false;
+
+function startSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return; // browser doesn't support
+  if (speechRecognition) { try { speechRecognition.stop(); } catch(e){} }
+
+  speechRecognition = new SpeechRecognition();
+  speechRecognition.lang = 'en-IN';
+  speechRecognition.continuous = true;
+  speechRecognition.interimResults = true;
+
+  let finalTranscript = '';
+
+  speechRecognition.onstart = () => {
+    speechRunning = true;
+    const s = document.getElementById('speechStatus');
+    if (s) s.style.display = 'inline';
+  };
+
+  speechRecognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalTranscript += transcript + ' ';
+      } else {
+        interim += transcript;
+      }
+    }
+    const box = document.getElementById('answerText');
+    if (box) box.value = finalTranscript + interim;
+  };
+
+  speechRecognition.onerror = () => {
+    speechRunning = false;
+  };
+
+  speechRecognition.onend = () => {
+    speechRunning = false;
+    const s = document.getElementById('speechStatus');
+    if (s) s.style.display = 'none';
+    // Auto-restart if mic is still on and interview active
+    if (micOn && interviewActive) {
+      try { speechRecognition.start(); } catch(e) {}
+    }
+  };
+
+  try { speechRecognition.start(); } catch(e) {}
+}
+
+function stopSpeechRecognition() {
+  if (speechRecognition) {
+    try { speechRecognition.stop(); } catch(e) {}
+    speechRecognition = null;
+  }
+  speechRunning = false;
+  const s = document.getElementById('speechStatus');
+  if (s) s.style.display = 'none';
+}
+
+// ── Interview controls ───────────────────────────────────
+let micOn=true, camOn=true;
+function toggleMic() {
+  micOn=!micOn;
+  const b=document.getElementById('micBtn');
+  if(b) b.textContent=micOn?'🎤 Mute':'🔇 Unmute';
+  showToast(micOn?'Mic on':'Mic muted',micOn?'🎤':'🔇');
+  if (micOn) {
+    startSpeechRecognition();
+  } else {
+    stopSpeechRecognition();
+  }
+}
+function toggleCam() {
+  camOn=!camOn;
+  const b=document.getElementById('camBtn');
+  if(b) b.textContent=camOn?'📷 Stop':'📵 Start';
+  showToast(camOn?'Camera on':'Camera off',camOn?'📷':'📵');
+}
+function endInterview() {
+  if(confirm('End the interview?')) {
+    interviewActive = false;
+    stopProctoring();
+    stopSpeechRecognition();
+    document.getElementById('liveInterview').style.display = 'none';
+    showToast('Interview ended. Report generating...', '📊');
+  }
+}
+// ── Interview Questions ───────────────────────────────────
+const INTERVIEW_QUESTIONS = [
+  { category: 'Technical', q: 'Explain the difference between SQL and NoSQL databases. When would you choose one over the other?' },
+  { category: 'Technical', q: 'What is the SOLID principle in OOP? Explain each principle with an example.' },
+  { category: 'Technical', q: 'How does garbage collection work in Java? What are the different GC algorithms?' },
+  { category: 'Technical', q: 'Describe microservices architecture. What are its advantages and disadvantages over monolithic?' },
+  { category: 'Technical', q: 'What is the time complexity of binary search? Explain with a step-by-step example.' },
+  { category: 'Soft Skills', q: 'Tell me about a time you had a conflict with a teammate. How did you resolve it?' },
+  { category: 'Soft Skills', q: 'Describe a situation where you had to manage multiple deadlines. How did you prioritize?' },
+  { category: 'Internship', q: 'What project did you work on during your internship? What was your specific contribution?' },
+  { category: 'Internship', q: 'What was the most challenging problem you faced during your internship and how did you solve it?' },
+  { category: 'Hobbies', q: 'Tell me about a hobby or personal project you are passionate about. How has it shaped your skills?' }
+];
+let interviewQIndex = 0;
+
+function nextQuestion() {
+  // Clear answer box and restart speech for next question
+  const box = document.getElementById('answerText');
+  if (box) box.value = '';
+  // Restart speech recognition fresh for new question
+  if (micOn && interviewActive) {
+    stopSpeechRecognition();
+    setTimeout(startSpeechRecognition, 300);
+  }
+  interviewQIndex++;
+  if (interviewQIndex >= INTERVIEW_QUESTIONS.length) {
+    interviewQIndex = INTERVIEW_QUESTIONS.length - 1;
+    showToast('All questions completed! Interview ending...', '✅');
+    return;
+  }
+  const current = INTERVIEW_QUESTIONS[interviewQIndex];
+  const qEl = document.getElementById('intQText');
+  const cEl = document.getElementById('intQCategory');
+  if (qEl) qEl.textContent = current.q;
+  if (cEl) cEl.textContent = current.category;
+  showToast(`Question ${interviewQIndex + 1}/${INTERVIEW_QUESTIONS.length} · ${current.category}`, '➡️');
+}
+
+// ── Skill Test Questions ──────────────────────────────────
+const APTITUDE_QUESTIONS = [
+  { q: 'If a train travels 60 km in 45 minutes, what is its speed in km/h?', opts: ['80 km/h','90 km/h','75 km/h','100 km/h'], ans: 0 },
+  { q: 'What is 15% of 240?', opts: ['36','34','38','32'], ans: 0 },
+  { q: 'A can do a work in 10 days, B in 15 days. Together, how many days?', opts: ['6 days','5 days','7 days','8 days'], ans: 0 },
+  { q: 'Find the next number: 2, 6, 12, 20, 30, ?', opts: ['40','42','44','36'], ans: 1 },
+  { q: 'If APPLE = 50, MANGO = 51, then ORANGE = ?', opts: ['60','63','65','68'], ans: 2 },
+  { q: 'A shopkeeper gives 10% discount on ₹500. What is the selling price?', opts: ['₹450','₹400','₹475','₹480'], ans: 0 },
+  { q: 'Which number is the odd one out? 4, 8, 16, 26, 32, 64', opts: ['26','32','16','64'], ans: 0 },
+  { q: 'Complete the series: 1, 4, 9, 16, 25, ?', opts: ['36','34','38','40'], ans: 0 },
+  { q: 'If 5 men can build a wall in 20 days, how many men are needed to build it in 10 days?', opts: ['10','8','12','15'], ans: 0 },
+  { q: 'A clock shows 3:15. What is the angle between the hour and minute hands?', opts: ['7.5°','0°','15°','30°'], ans: 0 },
+  { q: 'What is the LCM of 12 and 18?', opts: ['36','24','48','72'], ans: 0 },
+  { q: 'In a class of 40, 60% are girls. How many boys are there?', opts: ['16','14','18','20'], ans: 0 },
+  { q: 'A car depreciates 20% per year. If its current value is ₹1,00,000, what is its value after 2 years?', opts: ['₹64,000','₹60,000','₹80,000','₹72,000'], ans: 0 },
+  { q: 'Find the missing: 2, 3, 5, 7, 11, 13, ?', opts: ['17','15','19','16'], ans: 0 },
+  { q: 'If P > Q and Q > R, which is always true?', opts: ['P > R','R > P','P = R','None'], ans: 0 },
+  { q: 'Which figure comes next in the pattern: △ ○ □ △ ○ ?', opts: ['□','△','○','◇'], ans: 0 },
+  { q: 'Two pipes fill a tank in 20 and 30 minutes. Both open together, how long to fill?', opts: ['12 min','10 min','15 min','18 min'], ans: 0 },
+  { q: 'If today is Wednesday, what day will it be after 100 days?', opts: ['Friday','Thursday','Saturday','Sunday'], ans: 0 },
+  { q: 'A person walks 4 km North, turns right and walks 3 km. How far are they from start?', opts: ['5 km','7 km','4 km','3 km'], ans: 0 },
+  { q: 'What is the compound interest on ₹10,000 at 10% per annum for 2 years?', opts: ['₹2,100','₹2,000','₹1,000','₹2,500'], ans: 0 }
+];
+let testQIndex = 0;
+let testScore = 0;
+let testAnswered = false;
+
+// Track per-category performance for report
+// ── Blood Relations & English Grammar Questions ──────────
+const BG_QUESTIONS = [
+  // Blood Relations
+  { cat: 'Blood Relations', q: 'A is the father of B. B is the sister of C. How is A related to C?', opts: ['Uncle','Father','Grandfather','Brother'], ans: 1 },
+  { cat: 'Blood Relations', q: 'Pointing to a photograph, a man says - She is the daughter of my grandfather\'s only son. How is the girl related to him?', opts: ['Sister','Cousin','Niece','Daughter'], ans: 0 },
+  { cat: 'Blood Relations', q: 'If X is the brother of Y, Y is the sister of Z, and Z is the mother of W, how is X related to W?', opts: ['Father','Uncle','Brother','Grandfather'], ans: 1 },
+  { cat: 'Blood Relations', q: 'Introducing a boy, a girl says "He is the son of the daughter of the father of my uncle." How is the boy related to the girl?', opts: ['Brother','Nephew','Uncle','Son'], ans: 0 },
+  { cat: 'Blood Relations', q: 'A\'s mother is B\'s sister. C is B\'s mother. D is C\'s son. How is D related to A?', opts: ['Uncle','Father','Cousin','Brother'], ans: 0 },
+  { cat: 'Blood Relations', q: 'P is Q\'s father. R is Q\'s sister. S is R\'s mother. T is P\'s father. How is T related to Q?', opts: ['Grandfather','Father','Uncle','Great Grandfather'], ans: 0 },
+  { cat: 'Blood Relations', q: 'M is the son of N. N is the daughter of O. O is the husband of P. How is P related to M?', opts: ['Mother','Grandmother','Aunt','Sister'], ans: 1 },
+  { cat: 'Blood Relations', q: 'If A + B means A is father of B, A - B means A is wife of B, A * B means A is brother of B, then P + R - Q means?', opts: ['P is father-in-law of Q','Q is son of P','P is grandfather of Q','R is daughter of P'], ans: 0 },
+  { cat: 'Blood Relations', q: 'Rahul\'s mother is the only daughter of Monika\'s father. How is Monika\'s husband related to Rahul?', opts: ['Uncle','Father','Grandfather','Brother'], ans: 1 },
+  { cat: 'Blood Relations', q: 'A woman introduces a man as the son of the brother of her mother. How is the man related to the woman?', opts: ['Son','Brother','Nephew','Cousin'], ans: 3 },
+  // English Grammar
+  { cat: 'English Grammar', q: 'Choose the correct sentence:', opts: ['She does not know the answer - wrong','She doesnt knows the answer - wrong','She doesn\'t know the answer.','She not know the answer - wrong'], ans: 2 },
+  { cat: 'English Grammar', q: 'Fill in the blank: He _____ to school every day.', opts: ['go','goes','going','gone'], ans: 1 },
+  { cat: 'English Grammar', q: 'Which sentence is in Passive Voice?', opts: ['Ram ate the apple.','The apple was eaten by Ram.','Ram is eating the apple.','Ram will eat the apple.'], ans: 1 },
+  { cat: 'English Grammar', q: 'Identify the correct spelling:', opts: ['Accomodation','Accommodation','Accomadation','Acomodation'], ans: 1 },
+  { cat: 'English Grammar', q: 'Choose the correct article: She is _____ honest woman.', opts: ['a','an','the','no article'], ans: 1 },
+  { cat: 'English Grammar', q: 'Which is the synonym of "Eloquent"?', opts: ['Silent','Fluent','Confused','Rude'], ans: 1 },
+  { cat: 'English Grammar', q: 'Fill in the blank: Neither the students nor the teacher _____ present.', opts: ['were','are','was','have been'], ans: 2 },
+  { cat: 'English Grammar', q: 'Identify the antonym of "Benevolent":', opts: ['Kind','Generous','Malevolent','Helpful'], ans: 2 },
+  { cat: 'English Grammar', q: 'Choose the correct tense: By next year, she _____ her degree.', opts: ['will complete','will have completed','completes','completed'], ans: 1 },
+  { cat: 'English Grammar', q: 'Which sentence uses the correct punctuation?', opts: ['Its a lovely day - wrong','It\'s a lovely day.','Its\' a lovely day - wrong','It is a lovely day - wrong'], ans: 1 }
+];
+
+const BG_CATEGORIES = [
+  { name: 'Blood Relations', indices: [0,1,2,3,4,5,6,7,8,9] },
+  { name: 'English Grammar', indices: [10,11,12,13,14,15,16,17,18,19] }
+];
+let bgTestActive = false;
+let bgCatScores = {};
+
+async function startBGTest() {
+  // Request camera and mic access before starting the test
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    window._skillTestStream = stream;
+    showToast('Camera & Mic granted. Test started! 🧠', '🎙️');
+    startTestProctoring(stream);
+  } catch (err) {
+    alert('⚠️ Camera and microphone access is required to start the skill test.\n\nPlease allow access in your browser and try again.');
+    return;
+  }
+  document.getElementById('testListing').style.display = 'none';
+  document.getElementById('liveTestCard').style.display = 'block';
+  testQIndex = 0;
+  testScore = 0;
+  testAnswered = false;
+  bgTestActive = true;
+  bgCatScores = {};
+  BG_CATEGORIES.forEach(c => { bgCatScores[c.name] = { correct: 0, total: 0 }; });
+  renderBGQuestion();
+  startCandTimer();
+}
+
+function renderBGQuestion() {
+  const q = BG_QUESTIONS[testQIndex];
+  const qNumEl = document.getElementById('testQNum');
+  const qTextEl = document.getElementById('testQText');
+  const optsEl = document.getElementById('testOptions');
+  const scoreEl = document.getElementById('testScore');
+  if (qNumEl) qNumEl.textContent = `${q.cat} · Q${testQIndex + 1}/20`;
+  if (qTextEl) qTextEl.textContent = q.q;
+  if (scoreEl) scoreEl.textContent = `Score: ${testScore}/${testQIndex > 0 ? testQIndex : 0}`;
+  if (optsEl) {
+    const letters = ['A','B','C','D'];
+    optsEl.innerHTML = q.opts.map((opt, i) =>
+      `<div class="test-option" data-idx="${i}" onclick="selectBGOption(this,${i},${q.ans})" style="cursor:pointer;">
+        <div class="option-letter">${letters[i]}</div>${opt}
+      </div>`
+    ).join('');
+  }
+  testAnswered = false;
+}
+
+function selectBGOption(el, chosen, correct) {
+  if (testAnswered) return;
+  testAnswered = true;
+  const opts = document.querySelectorAll('#testOptions .test-option');
+  opts.forEach((o, i) => {
+    if (i === correct) o.style.cssText += ';background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.6);color:#34d399;';
+    else if (i === chosen && chosen !== correct) o.style.cssText += ';background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.5);color:#f87171;';
+  });
+  const catName = BG_QUESTIONS[testQIndex].cat;
+  if (!bgCatScores[catName]) bgCatScores[catName] = { correct: 0, total: 0 };
+  bgCatScores[catName].total++;
+  if (chosen === correct) { testScore++; bgCatScores[catName].correct++; showToast('Correct! ✅', '✅'); }
+  else { showToast('Wrong! Correct answer highlighted.', '❌'); }
+  const scoreEl = document.getElementById('testScore');
+  if (scoreEl) scoreEl.textContent = `Score: ${testScore}/${testQIndex + 1}`;
+}
+
+function nextBGQuestion() {
+  if (!testAnswered) { showToast('Please select an answer first!', '⚠️'); return; }
+  testQIndex++;
+  if (testQIndex >= BG_QUESTIONS.length) {
+    showBGReport();
+    return;
+  }
+  renderBGQuestion();
+  showToast(`Question ${testQIndex + 1}/20`, '➡️');
+}
+
+function showBGReport() {
+  const total = BG_QUESTIONS.length;
+  const pct = Math.round((testScore / total) * 100);
+  const overallColor = pct >= 70 ? 'var(--accent-green)' : pct >= 40 ? 'var(--accent-orange)' : '#f87171';
+  const overallMsg = pct >= 80 ? 'Excellent Performance! 🏆' : pct >= 60 ? 'Good Job! Keep it up 👍' : pct >= 40 ? 'Average — More Practice Needed 💪' : 'Needs Improvement 📚';
+  let catRows = '', strongAreas = [], weakAreas = [];
+  for (const cat of BG_CATEGORIES) {
+    const cs = bgCatScores[cat.name];
+    if (!cs || cs.total === 0) continue;
+    const catPct = Math.round((cs.correct / cs.total) * 100);
+    const color = catPct >= 70 ? 'var(--accent-green)' : catPct >= 40 ? 'var(--accent-orange)' : '#f87171';
+    const badge = catPct >= 70 ? '✅ Strong' : catPct >= 40 ? '⚠️ Average' : '❌ Weak';
+    catRows += `<div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-size:.82rem;color:var(--text-secondary);">${cat.name}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:.75rem;color:${color};font-weight:700;">${cs.correct}/${cs.total}</span>
+          <span style="font-size:.7rem;color:${color};">${badge}</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${catPct}%;background:${color};transition:width 1s ease;"></div></div>
+    </div>`;
+    if (catPct >= 70) strongAreas.push(cat.name);
+    else if (catPct < 40) weakAreas.push(cat.name);
+  }
+  const strongText = strongAreas.length ? strongAreas.join(', ') : 'Keep practicing!';
+  const weakText = weakAreas.length ? weakAreas.join(', ') : 'None — Great work!';
+  const existing = document.getElementById('testReportModal');
+  if (existing) existing.remove();
+  const modal = document.createElement('div');
+  modal.id = 'testReportModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;';
+  modal.innerHTML = `
+    <div style="background:#111827;border:1px solid rgba(99,102,241,0.35);border-radius:24px;padding:36px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,0.7);">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:3rem;margin-bottom:10px;">${pct >= 70 ? '🏆' : pct >= 40 ? '💪' : '📚'}</div>
+        <h2 style="margin-bottom:6px;">Test Complete!</h2>
+        <p style="font-size:.88rem;color:var(--text-muted);">Blood Relations &amp; English Grammar · ${total} Questions</p>
+      </div>
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:conic-gradient(${overallColor} ${pct * 3.6}deg, rgba(255,255,255,0.06) 0deg);position:relative;">
+          <div style="width:76px;height:76px;border-radius:50%;background:#111827;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:${overallColor};">${pct}%</span>
+            <span style="font-size:.62rem;color:var(--text-muted);">${testScore}/${total}</span>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-weight:600;color:${overallColor};">${overallMsg}</p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:.76rem;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;">Category Breakdown</div>
+        ${catRows}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;">
+        <div style="padding:12px 14px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:10px;">
+          <div style="font-size:.73rem;color:var(--accent-green);font-weight:700;margin-bottom:5px;">✅ Strong Areas</div>
+          <div style="font-size:.78rem;color:var(--text-secondary);">${strongText}</div>
+        </div>
+        <div style="padding:12px 14px;background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.2);border-radius:10px;">
+          <div style="font-size:.73rem;color:var(--accent-orange);font-weight:700;margin-bottom:5px;">⚠️ Weak Areas</div>
+          <div style="font-size:.78rem;color:var(--text-secondary);">${weakText}</div>
+        </div>
+      </div>
+      <button onclick="closeBGReport()" style="width:100%;padding:13px;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem;">Done ✔</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  bgTestActive = false;
+}
+
+function closeBGReport() {
+  const m = document.getElementById('testReportModal');
+  if (m) m.remove();
+  // Stop proctoring stream if active
+  if (window._skillTestStream) {
+    window._skillTestStream.getTracks().forEach(t => t.stop());
+    window._skillTestStream = null;
+  }
+  document.getElementById('testListing').style.display = 'block';
+  document.getElementById('liveTestCard').style.display = 'none';
+  bgTestActive = false;
+  initSkillTest();
+}
+
+const TEST_CATEGORIES = [
+  { name: 'Speed & Distance', indices: [0,1,2] },
+  { name: 'Number Series', indices: [3,4,7,13] },
+  { name: 'Profit & Loss', indices: [5,12] },
+  { name: 'Odd One Out / Logic', indices: [6,14,15] },
+  { name: 'Work & Time', indices: [8,16] },
+  { name: 'Clocks & Calendars', indices: [9,17] },
+  { name: 'LCM / Percentage', indices: [10,11] },
+  { name: 'Directions & CI', indices: [18,19] }
+];
+let testCatScores = {}; // category name -> {correct, total}
+
+async function startSkillTest() {
+  // Request camera and mic access before starting the test
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    window._skillTestStream = stream;
+    showToast('Camera & Mic granted. Test started! 🧠', '🎙️');
+    startTestProctoring(stream);
+  } catch (err) {
+    alert('⚠️ Camera and microphone access is required to start the skill test.\n\nPlease allow access in your browser and try again.');
+    return;
+  }
+  // Hide listing, show live test
+  document.getElementById('testListing').style.display = 'none';
+  document.getElementById('liveTestCard').style.display = 'block';
+  testQIndex = 0;
+  testScore = 0;
+  testAnswered = false;
+  testCatScores = {};
+  TEST_CATEGORIES.forEach(c => { testCatScores[c.name] = { correct: 0, total: 0 }; });
+  renderTestQuestion();
+  startCandTimer();
+}
+
+function initSkillTest() {
+  // Reset state only, don't auto-show
+  testQIndex = 0;
+  testScore = 0;
+  testAnswered = false;
+  bgTestActive = false;
+  testCatScores = {};
+  bgCatScores = {};
+  TEST_CATEGORIES.forEach(c => { testCatScores[c.name] = { correct: 0, total: 0 }; });
+}
+
+function getCategoryForQuestion(qIndex) {
+  for (const cat of TEST_CATEGORIES) {
+    if (cat.indices.includes(qIndex)) return cat.name;
+  }
+  return 'General';
+}
+
+function renderTestQuestion() {
+  const q = APTITUDE_QUESTIONS[testQIndex];
+  const qNumEl = document.getElementById('testQNum');
+  const qTextEl = document.getElementById('testQText');
+  const optsEl = document.getElementById('testOptions');
+  const scoreEl = document.getElementById('testScore');
+  const catName = getCategoryForQuestion(testQIndex);
+  if (qNumEl) qNumEl.textContent = `${catName} · Q${testQIndex + 1}/20`;
+  if (qTextEl) qTextEl.textContent = q.q;
+  if (scoreEl) scoreEl.textContent = `Score: ${testScore}/${testQIndex > 0 ? testQIndex : 0}`;
+  if (optsEl) {
+    const letters = ['A','B','C','D'];
+    optsEl.innerHTML = q.opts.map((opt, i) =>
+      `<div class="test-option" data-idx="${i}" onclick="selectTestOption(this,${i},${q.ans})" style="cursor:pointer;">
+        <div class="option-letter">${letters[i]}</div>${opt}
+      </div>`
+    ).join('');
+  }
+  testAnswered = false;
+}
+
+function selectTestOption(el, chosen, correct) {
+  if (testAnswered) return;
+  testAnswered = true;
+  const opts = document.querySelectorAll('#testOptions .test-option');
+  opts.forEach((o, i) => {
+    if (i === correct) o.style.cssText += ';background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.6);color:#34d399;';
+    else if (i === chosen && chosen !== correct) o.style.cssText += ';background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.5);color:#f87171;';
+  });
+  // Track category score
+  const catName = getCategoryForQuestion(testQIndex);
+  if (!testCatScores[catName]) testCatScores[catName] = { correct: 0, total: 0 };
+  testCatScores[catName].total++;
+  if (chosen === correct) { testScore++; testCatScores[catName].correct++; showToast('Correct! ✅', '✅'); }
+  else { showToast('Wrong! Correct answer highlighted.', '❌'); }
+  const scoreEl = document.getElementById('testScore');
+  if (scoreEl) scoreEl.textContent = `Score: ${testScore}/${testQIndex + 1}`;
+}
+
+function nextTestQuestion() {
+  if (!testAnswered) { showToast('Please select an answer first!', '⚠️'); return; }
+  testQIndex++;
+  if (testQIndex >= APTITUDE_QUESTIONS.length) {
+    showTestReport();
+    return;
+  }
+  renderTestQuestion();
+  showToast(`Question ${testQIndex + 1}/20`, '➡️');
+}
+
+function showTestReport() {
+  const total = APTITUDE_QUESTIONS.length;
+  const pct = Math.round((testScore / total) * 100);
+
+  // Build per-category rows
+  let catRows = '';
+  let strongAreas = [], weakAreas = [];
+  for (const cat of TEST_CATEGORIES) {
+    const cs = testCatScores[cat.name];
+    if (!cs || cs.total === 0) continue;
+    const catPct = Math.round((cs.correct / cs.total) * 100);
+    const color = catPct >= 70 ? 'var(--accent-green)' : catPct >= 40 ? 'var(--accent-orange)' : '#f87171';
+    const bar = catPct >= 70 ? 'var(--accent-green)' : catPct >= 40 ? 'var(--accent-orange)' : '#f87171';
+    const badge = catPct >= 70 ? '✅ Strong' : catPct >= 40 ? '⚠️ Average' : '❌ Weak';
+    catRows += `<div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-size:.82rem;color:var(--text-secondary);">${cat.name}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:.75rem;color:${color};font-weight:700;">${cs.correct}/${cs.total}</span>
+          <span style="font-size:.7rem;color:${color};">${badge}</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${catPct}%;background:${bar};transition:width 1s ease;"></div></div>
+    </div>`;
+    if (catPct >= 70) strongAreas.push(cat.name);
+    else if (catPct < 40 && cs.total > 0) weakAreas.push(cat.name);
+  }
+
+  const overallColor = pct >= 70 ? 'var(--accent-green)' : pct >= 40 ? 'var(--accent-orange)' : '#f87171';
+  const overallMsg = pct >= 80 ? 'Excellent Performance! 🏆' : pct >= 60 ? 'Good Job! Keep it up 👍' : pct >= 40 ? 'Average — More Practice Needed 💪' : 'Needs Improvement 📚';
+
+  const strongText = strongAreas.length ? strongAreas.join(', ') : 'Keep practicing to build strengths';
+  const weakText = weakAreas.length ? weakAreas.join(', ') : 'None — Great work!';
+
+  // Create report modal
+  const existing = document.getElementById('testReportModal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'testReportModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;';
+  modal.innerHTML = `
+    <div style="background:#111827;border:1px solid rgba(56,189,248,0.3);border-radius:24px;padding:36px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,0.7);">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:3rem;margin-bottom:10px;">${pct >= 70 ? '🏆' : pct >= 40 ? '💪' : '📚'}</div>
+        <h2 style="margin-bottom:6px;">Test Complete!</h2>
+        <p style="font-size:.88rem;color:var(--text-muted);">Aptitude Assessment · ${total} Questions</p>
+      </div>
+
+      <!-- Score ring -->
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:conic-gradient(${overallColor} ${pct * 3.6}deg, rgba(255,255,255,0.06) 0deg);position:relative;">
+          <div style="width:76px;height:76px;border-radius:50%;background:#111827;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:${overallColor};">${pct}%</span>
+            <span style="font-size:.62rem;color:var(--text-muted);">${testScore}/${total}</span>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-weight:600;color:${overallColor};">${overallMsg}</p>
+      </div>
+
+      <!-- Category breakdown -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:.76rem;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;">Category Breakdown</div>
+        ${catRows}
+      </div>
+
+      <!-- Strong / Weak summary -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;">
+        <div style="padding:12px 14px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:10px;">
+          <div style="font-size:.73rem;color:var(--accent-green);font-weight:700;margin-bottom:5px;">✅ Strong Areas</div>
+          <div style="font-size:.78rem;color:var(--text-secondary);">${strongText}</div>
+        </div>
+        <div style="padding:12px 14px;background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.2);border-radius:10px;">
+          <div style="font-size:.73rem;color:var(--accent-orange);font-weight:700;margin-bottom:5px;">⚠️ Weak Areas</div>
+          <div style="font-size:.78rem;color:var(--text-secondary);">${weakText}</div>
+        </div>
+      </div>
+
+      <button onclick="closeTestReport()" style="width:100%;padding:13px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem;">Done ✔</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function closeTestReport() {
+  const m = document.getElementById('testReportModal');
+  if (m) m.remove();
+  // Stop proctoring stream if active
+  if (window._skillTestStream) {
+    window._skillTestStream.getTracks().forEach(t => t.stop());
+    window._skillTestStream = null;
+  }
+  // Reset test UI back to listing
+  document.getElementById('testListing').style.display = 'block';
+  document.getElementById('liveTestCard').style.display = 'none';
+  initSkillTest();
+}
+
+// ── Login ─────────────────────────────────────────────────
+const ALUMNI_USERS = {
+  'thrishajanarthanam@gmail.com': 'Thrisha Janarthanam',
+  'keerthipratheep@gmail.com':    'Keerthi Pratheep',
+  'ramyaramakrishnan@gmail.com':  'Ramya Ramakrishnan',
+  'dharshint@gmail.com':          'Dharshini T',
+  'anupriyAs@gmail.com':          'Anupriya S'
+};
+const STUDENT_USERS = {
+  'vetri@gmail.com':    'Vetri',
+  'teena@gmail.com':    'Teena',
+  'aashika@gmail.com':  'Aashika',
+  'nandhini@gmail.com': 'Nandhini',
+  'akash@gmail.com':    'Akash'
+};
+let loginRole = 'student';
+let isLoggedIn = false;
+
+function switchRole(btn, role) {
+  loginRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = document.getElementById('loginTitle'), d = document.getElementById('loginDesc');
+  const err = document.getElementById('loginErr');
+  if(err) err.style.display = 'none';
+  if(t) t.textContent = role === 'alumni' ? 'Recruiter Login' : 'Candidate Login';
+  if(d) d.textContent = role === 'alumni' ? 'Sign in with your recruiter credentials.' : 'Sign in to your candidate dashboard.';
+}
+
+function showPageGuarded(dest) {
+  if(!isLoggedIn) {
+    showRegPopup(dest);
+  } else if(dest === 'recruiter' && loggedInRole === 'candidate') {
+    // Candidate trying to access recruiter dashboard
+    showRoleBlockPopup('Recruiter');
+  } else if(dest === 'candidate' && loggedInRole === 'recruiter') {
+    // Recruiter trying to access candidate dashboard
+    showRoleBlockPopup('Candidate');
+  } else {
+    showPage(dest);
+  }
+}
+
+function showRoleBlockPopup(dashType) {
+  document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();});
+  const o = document.createElement('div');
+  o.className = 'reg-popup-ov';
+  o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.80);display:flex;align-items:center;justify-content:center;';
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#111827;border:1px solid rgba(248,113,113,.4);border-radius:20px;padding:40px 34px;max-width:400px;width:90%;text-align:center;box-shadow:0 0 60px rgba(248,113,113,.15);';
+  const roleNeeded = dashType === 'Recruiter' ? 'Recruiter (Alumni)' : 'Candidate (Student)';
+  box.innerHTML = '<div style="font-size:3rem;margin-bottom:14px;">🚫</div>'
+    + '<h3 style="color:#f87171;margin-bottom:10px;">Access Denied</h3>'
+    + '<p style="color:#94a3b8;font-size:.88rem;line-height:1.65;margin-bottom:24px;">You don\'t have permission to access the <strong style="color:#f1f5f9;">' + dashType + ' Dashboard</strong>.<br><br>'
+    + '<span style="color:#38bdf8;font-size:.82rem;">Please login as <strong>' + roleNeeded + '</strong> to access this dashboard.</span></p>';
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;gap:10px;justify-content:center;';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.textContent = 'Go Back';
+  cancelBtn.style.cssText = 'background:rgba(255,255,255,.06);color:#94a3b8;border:1px solid rgba(255,255,255,.1);padding:10px 22px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.88rem;';
+  cancelBtn.onclick = function(){ document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();}); };
+  const loginBtn = document.createElement('button');
+  loginBtn.textContent = 'Switch Login →';
+  loginBtn.style.cssText = 'background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;border:none;padding:10px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem;';
+  loginBtn.onclick = function(){
+    document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();});
+    isLoggedIn = false; loggedInRole = null;
+    showPage('login');
+  };
+  btnRow.appendChild(cancelBtn);
+  btnRow.appendChild(loginBtn);
+  box.appendChild(btnRow);
+  o.appendChild(box);
+  document.body.appendChild(o);
+}
+
+function showRegPopup(dest) {
+  document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();});
+  const dashType = dest === 'candidate' ? 'Candidate' : 'Recruiter';
+  const o = document.createElement('div');
+  o.className = 'reg-popup-ov';
+  o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.80);display:flex;align-items:center;justify-content:center;';
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#111827;border:1px solid rgba(56,189,248,.3);border-radius:20px;padding:40px 34px;max-width:400px;width:90%;text-align:center;box-shadow:0 0 60px rgba(56,189,248,.1);';
+  box.innerHTML = '<div style="font-size:3rem;margin-bottom:14px;">🔐</div>'
+    + '<h3 style="color:#f1f5f9;margin-bottom:10px;">Login Required</h3>'
+    + '<p style="color:#94a3b8;font-size:.88rem;line-height:1.65;margin-bottom:24px;">Please sign in to access the ' + dashType + ' dashboard.<br><br>'
+    + '<span style="color:#38bdf8;font-size:.82rem;">👤 Candidate Login → Candidate Dashboard<br>👔 Recruiter Login → Recruiter Dashboard</span></p>';
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;gap:10px;justify-content:center;';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.textContent = 'Cancel';
+  cancelBtn.style.cssText = 'background:rgba(255,255,255,.06);color:#94a3b8;border:1px solid rgba(255,255,255,.1);padding:10px 22px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.88rem;';
+  cancelBtn.onclick = function(){ document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();}); };
+  const loginBtn = document.createElement('button');
+  loginBtn.textContent = 'Go to Login →';
+  loginBtn.style.cssText = 'background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;border:none;padding:10px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem;';
+  loginBtn.onclick = function(){ document.querySelectorAll('.reg-popup-ov').forEach(function(e){e.remove();}); showPage('login'); };
+  btnRow.appendChild(cancelBtn);
+  btnRow.appendChild(loginBtn);
+  box.appendChild(btnRow);
+  o.appendChild(box);
+  document.body.appendChild(o);
+}
+
+function setLoggedInUser(name, role) {
+  window._loggedInName = name;
+  if(role === 'student') {
+    const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const sn = document.getElementById('candSidebarName');
+    const si = document.getElementById('candAvatarInitials');
+    const gr = document.getElementById('candGreeting');
+    const intName = document.getElementById('interviewCandName');
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    if(sn) sn.textContent = name;
+    if(si) si.textContent = initials;
+    if(gr) gr.textContent = greet + ', ' + name.split(' ')[0] + '! 👋';
+    if(intName) intName.textContent = name;
+  }
+}
+
+let loggedInRole = null; // 'candidate' or 'recruiter'
+
+function doLogin(e) {
+  e.preventDefault();
+  const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+  const pass  = (document.getElementById('loginPass').value || '').trim();
+  const err   = document.getElementById('loginErr');
+  if(err) err.style.display = 'none';
+
+  if(loginRole === 'alumni') {
+    const matched = Object.keys(ALUMNI_USERS).find(k => k.toLowerCase() === email);
+    if(matched && pass === ALUMNI_USERS[matched]) {
+      isLoggedIn = true;
+      loggedInRole = 'recruiter';
+      window._loggedInName = ALUMNI_USERS[matched];
+      const recName = document.getElementById('recSidebarName');
+      if(recName) recName.textContent = ALUMNI_USERS[matched];
+      const recInitialsEl = document.getElementById('recSidebarInitials');
+      if(recInitialsEl) recInitialsEl.textContent = ALUMNI_USERS[matched].split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      showToast('Welcome ' + ALUMNI_USERS[matched] + '!', '🔐');
+      setTimeout(() => showPage('recruiter'), 1200);
+    } else {
+      if(err) err.style.display = 'block';
+    }
+  } else {
+    const matched = Object.keys(STUDENT_USERS).find(k => k.toLowerCase() === email);
+    if(matched && pass === STUDENT_USERS[matched]) {
+      isLoggedIn = true;
+      loggedInRole = 'candidate';
+      setLoggedInUser(STUDENT_USERS[matched], 'student');
+      showToast('Welcome ' + STUDENT_USERS[matched] + '!', '🔐');
+      setTimeout(() => showPage('candidate'), 1200);
+    } else {
+      if(err) err.style.display = 'block';
+    }
+  }
+}
+
+// ── Resume upload ────────────────────────────────────────
+// ── Smart Local Resume Analyzer ──────────────────────────
+const SKILL_CATEGORIES = {
+  frontend:    { skills: ['react','angular','vue','typescript','javascript','html','css','tailwind','bootstrap','redux','next.js','nextjs','webpack','babel','jquery','sass','less'], weight: 20 },
+  backend:     { skills: ['spring boot','springboot','spring','java','node.js','nodejs','python','django','flask','fastapi','express','php','laravel','ruby','rails','go','golang','kotlin'], weight: 20 },
+  database:    { skills: ['mysql','postgresql','postgres','mongodb','redis','oracle','sqlite','cassandra','dynamodb','firebase','sql','nosql','hibernate','jpa'], weight: 15 },
+  devops:      { skills: ['docker','kubernetes','k8s','jenkins','git','github','gitlab','ci/cd','aws','azure','gcp','linux','nginx','apache','maven','gradle','terraform'], weight: 15 },
+  api:         { skills: ['rest','restful','api','graphql','microservices','grpc','soap','swagger','openapi','oauth','jwt'], weight: 15 },
+  softskills:  { skills: ['agile','scrum','jira','communication','leadership','teamwork','problem solving','project management'], weight: 15 }
+};
+
+const JOB_REQUIRED = ['react','spring boot','mysql','rest','typescript','docker','java','api','git'];
+
+async function extractTextFromPDF(file) {
+  return new Promise((resolve) => {
+    if (!window.pdfjsLib) {
+      // fallback: try reading as text
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result || '');
+      reader.onerror = () => resolve('');
+      reader.readAsText(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      try {
+        const typedArray = new Uint8Array(e.target.result);
+        const pdf = await pdfjsLib.getDocument({ data: typedArray }).promise;
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          fullText += content.items.map(item => item.str).join(' ') + '\n';
+        }
+        resolve(fullText);
+      } catch(err) { resolve(''); }
+    };
+    reader.onerror = () => resolve('');
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+function analyzeResumeText(text) {
+  const lower = text.toLowerCase();
+  const words = lower.replace(/[^\w\s.+#]/g, ' ');
+
+  // ── Skill Detection ──
+  const foundSkills = [];
+  const foundCategories = {};
+  let totalSkillPoints = 0;
+  let maxSkillPoints = 0;
+
+  for (const [cat, data] of Object.entries(SKILL_CATEGORIES)) {
+    let catFound = 0;
+    for (const skill of data.skills) {
+      if (lower.includes(skill)) {
+        catFound++;
+        if (!foundSkills.includes(skill)) foundSkills.push(skill);
+      }
+    }
+    const catScore = Math.min(100, Math.round((catFound / Math.max(data.skills.length * 0.4, 1)) * 100));
+    foundCategories[cat] = catScore;
+    totalSkillPoints += catScore * data.weight;
+    maxSkillPoints += 100 * data.weight;
+  }
+
+  // ── Job Match Score ──
+  let jobMatched = 0;
+  for (const req of JOB_REQUIRED) {
+    if (lower.includes(req)) jobMatched++;
+  }
+  const jobMatchScore = Math.round((jobMatched / JOB_REQUIRED.length) * 100);
+
+  // ── Experience Extraction ──
+  let yearsExp = 0;
+  const expPatterns = [
+    /(\d+)\s*\+?\s*years?\s*(?:of\s+)?(?:experience|exp)/i,
+    /experience[:\s]+(\d+)\s*\+?\s*years?/i,
+    /(\d+)\s*yrs?\s*(?:of\s+)?(?:experience|exp)/i,
+  ];
+  for (const pat of expPatterns) {
+    const m = text.match(pat);
+    if (m) { yearsExp = parseInt(m[1]); break; }
+  }
+  // Count job sections as fallback
+  if (!yearsExp) {
+    const jobSections = (text.match(/\b(20\d\d)\b/g) || []);
+    const uniqueYears = new Set(jobSections);
+    if (uniqueYears.size >= 2) {
+      const yrs = [...uniqueYears].map(Number).sort((a,b)=>a-b);
+      yearsExp = Math.min(yrs[yrs.length-1] - yrs[0], 15);
+    }
+  }
+  const expScore = yearsExp >= 5 ? 95 : yearsExp >= 3 ? 82 : yearsExp >= 1 ? 65 : 40;
+
+  // ── Education ──
+  const hasBtech = /b\.?tech|bachelor|b\.?e\b|engineering|computer science|information technology/i.test(text);
+  const hasMtech = /m\.?tech|master|mca|msc/i.test(text);
+  const educationBonus = hasMtech ? 8 : hasBtech ? 5 : 0;
+
+  // ── Overall Score ──
+  const skillsScore = Math.round((totalSkillPoints / maxSkillPoints) * 100);
+  const overallScore = Math.min(98, Math.round(
+    skillsScore * 0.40 + jobMatchScore * 0.35 + expScore * 0.20 + educationBonus * 0.05
+  ));
+
+  // ── Top detected skills (nice display names) ──
+  const displaySkillMap = {
+    'spring boot':'Spring Boot','springboot':'Spring Boot','react':'React','angular':'Angular',
+    'vue':'Vue.js','typescript':'TypeScript','javascript':'JavaScript','mysql':'MySQL',
+    'postgresql':'PostgreSQL','mongodb':'MongoDB','docker':'Docker','kubernetes':'Kubernetes',
+    'java':'Java','python':'Python','nodejs':'Node.js','node.js':'Node.js','git':'Git',
+    'aws':'AWS','azure':'Azure','rest':'REST API','graphql':'GraphQL','redis':'Redis',
+    'html':'HTML5','css':'CSS3','tailwind':'Tailwind','bootstrap':'Bootstrap',
+    'microservices':'Microservices','hibernate':'Hibernate','jpa':'Spring JPA',
+    'jenkins':'Jenkins','linux':'Linux','nginx':'Nginx','oauth':'OAuth/JWT','jwt':'JWT',
+    'agile':'Agile/Scrum','scrum':'Scrum','django':'Django','flask':'Flask','go':'Golang'
+  };
+  const displaySkills = foundSkills.slice(0, 8).map(s => displaySkillMap[s] || s.charAt(0).toUpperCase()+s.slice(1));
+
+  // ── Missing skills ──
+  const missing = JOB_REQUIRED.filter(r => !lower.includes(r))
+    .map(s => displaySkillMap[s] || s).slice(0, 3);
+
+  // ── Strengths ──
+  const topCat = Object.entries(foundCategories).sort((a,b)=>b[1]-a[1])[0];
+  const catNames = { frontend:'Frontend Development', backend:'Backend Development', database:'Database', devops:'DevOps & Cloud', api:'API Design', softskills:'Soft Skills & Agile' };
+  const strength = topCat[1] > 50 ? `Strong in ${catNames[topCat[0]] || topCat[0]} (${topCat[1]}% match)` : 'Diverse skill profile across multiple domains';
+
+  // ── Summary ──
+  const expText = yearsExp ? `${yearsExp}+ years of experience` : 'Fresher / Entry-level';
+  const summary = `${expText} candidate with ${foundSkills.length} detected skills. Job match: ${jobMatched}/${JOB_REQUIRED.length} required skills found.`;
+
+  return {
+    overallScore,
+    skillsScore: Math.min(98, skillsScore),
+    experienceScore: expScore,
+    detectedSkills: displaySkills.length ? displaySkills : ['No skills detected — try a text-based PDF'],
+    yearsExp: yearsExp || 'Fresher',
+    summary,
+    strengths: strength,
+    missing: missing.length ? `Missing: ${missing.join(', ')}` : 'All key skills present ✅',
+    jobMatched,
+    totalRequired: JOB_REQUIRED.length
+  };
+}
+
+async function handleUpload(input) {
+  const f = input.files[0]; if (!f) return;
+  const box = document.getElementById('uploadBox');
+  if (box) box.innerHTML = `<div class="upload-icon">⏳</div><h3>${f.name}</h3><p>${(f.size/1024).toFixed(1)} KB</p><span class="badge badge-review" style="font-size:.83rem;">🤖 Analyzing...</span>`;
+  showToast('Resume uploaded! Analyzing...', '🤖');
+
+  // Load PDF.js if not loaded
+  if (!window.pdfjsLib) {
+    await new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      s.onload = () => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve();
+      };
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
+  }
+
+  try {
+    const isPDF = f.name.toLowerCase().endsWith('.pdf');
+    let text = '';
+
+    if (isPDF) {
+      text = await extractTextFromPDF(f);
+    } else {
+      text = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result || '');
+        reader.onerror = reject;
+        reader.readAsText(f);
+      });
+    }
+
+    // Simulate a small delay for UX feel
+    await new Promise(r => setTimeout(r, 1200));
+
+    const result = analyzeResumeText(text);
+
+    const tagColors = ['tag-cyan','tag-blue','tag-green','tag-orange','tag-cyan','tag-blue','tag-green','tag-orange'];
+    const skillTags = result.detectedSkills.map((s, i) =>
+      `<span class="tag ${tagColors[i % tagColors.length]}">${s}</span>`
+    ).join('');
+
+    const analysisCard = document.querySelector('#cand-resume .card');
+    if (analysisCard) {
+      analysisCard.innerHTML = `
+        <h3 style="margin-bottom:6px;">📊 Resume Analysis</h3>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:16px;">${result.summary}</p>
+        <div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Overall Match</span><strong style="color:var(--accent-cyan);">${result.overallScore}%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:${result.overallScore}%;transition:width 1.2s ease;"></div></div></div>
+        <div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Skills Match</span><strong style="color:var(--accent-green);">${result.skillsScore}%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:${result.skillsScore}%;background:var(--accent-green);transition:width 1.2s ease .1s;"></div></div></div>
+        <div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem;"><span>Experience</span><strong style="color:var(--accent-orange);">${result.experienceScore}%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:${result.experienceScore}%;background:var(--accent-orange);transition:width 1.2s ease .2s;"></div></div></div>
+        <div style="margin-bottom:13px;padding:9px 12px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);border-radius:8px;font-size:.8rem;">
+          <span style="color:var(--accent-cyan);font-weight:700;">🎯 Job Fit: </span>
+          <span style="color:var(--text-secondary);">${result.jobMatched}/${result.totalRequired} required skills matched</span>
+        </div>
+        <div style="padding-top:12px;border-top:1px solid var(--border);margin-bottom:12px;">
+          <div style="font-size:.76rem;font-weight:600;color:var(--text-muted);margin-bottom:9px;">DETECTED SKILLS (${result.detectedSkills.length})</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">${skillTags}</div>
+        </div>
+        <div style="padding:10px 12px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:8px;margin-bottom:8px;">
+          <span style="font-size:.75rem;color:var(--accent-green);font-weight:600;">✅ Strength: </span>
+          <span style="font-size:.78rem;color:var(--text-secondary);">${result.strengths}</span>
+        </div>
+        <div style="padding:10px 12px;background:rgba(251,146,60,.06);border:1px solid rgba(251,146,60,.2);border-radius:8px;">
+          <span style="font-size:.75rem;color:var(--accent-orange);font-weight:600;">⚠️ Gap: </span>
+          <span style="font-size:.78rem;color:var(--text-secondary);">${result.missing}</span>
+        </div>
+      `;
+    }
+
+    if (box) box.innerHTML = `<div class="upload-icon">📄</div><h3>${f.name}</h3><p style="color:var(--text-muted)">${(f.size/1024).toFixed(1)} KB · ${result.yearsExp} yrs exp</p><span class="badge badge-passed" style="font-size:.83rem;">✓ Analyzed</span>`;
+    showToast(`Analysis done! Match: ${result.overallScore}%`, '🎯');
+
+  } catch (err) {
+    console.error('Resume analysis error:', err);
+    if (box) box.innerHTML = `<div class="upload-icon">📄</div><h3>${f.name}</h3><p>${(f.size/1024).toFixed(1)} KB</p><span class="badge badge-failed" style="font-size:.83rem;">⚠️ Error</span>`;
+    showToast('Analysis failed. Please try again.', '⚠️');
+  }
+}
+
+// ── Job & Application State ───────────────────────────────
+const LOGO_ICONS = ['💻','🏢','🔵','☁️','🚀','🎯','⚡','🛡️'];
+const LOGO_GRADS = [
+  'var(--gradient-accent)',
+  'linear-gradient(135deg,#34d399,#059669)',
+  'linear-gradient(135deg,#6366f1,#4338ca)',
+  'linear-gradient(135deg,#fb923c,#ea580c)',
+  'linear-gradient(135deg,#f472b6,#be185d)',
+  'linear-gradient(135deg,#38bdf8,#0ea5e9)',
+];
+const TAG_COLORS = ['tag-cyan','tag-blue','tag-green','tag-orange'];
+
+// Pre-seeded jobs (static defaults)
+const postedJobs = [
+  { id:'j1', title:'Senior Full Stack Dev', company:'TechCorp', dept:'Engineering', exp:'2-4 yrs', location:'Bangalore · Hybrid', salary:'₹18–24 LPA', skills:['React','Spring Boot','MySQL'], match:'95%', matchClass:'badge-active', logo:'💻', grad:'var(--gradient-accent)', postedAt:'2 days ago' },
+  { id:'j2', title:'React Frontend Dev', company:'Wipro', dept:'Engineering', exp:'0-1 yrs', location:'Mumbai · Remote', salary:'₹12–18 LPA', skills:['React','TypeScript'], match:'88%', matchClass:'badge-review', logo:'🏢', grad:'linear-gradient(135deg,#34d399,#059669)', postedAt:'4 days ago' },
+  { id:'j3', title:'Java Backend Eng', company:'Infosys', dept:'Engineering', exp:'2-4 yrs', location:'Hyderabad · On-site', salary:'₹10–15 LPA', skills:['Spring Boot','Microservices'], match:'79%', matchClass:'badge-pending', logo:'🔵', grad:'linear-gradient(135deg,#6366f1,#4338ca)', postedAt:'1 week ago' },
+  { id:'j4', title:'Cloud Engineer', company:'Microsoft', dept:'Engineering', exp:'5-8 yrs', location:'Noida · Hybrid', salary:'₹20–28 LPA', skills:['Azure','Python'], match:'82%', matchClass:'badge-review', logo:'☁️', grad:'linear-gradient(135deg,#fb923c,#ea580c)', postedAt:'3 days ago' }
+];
+
+// Applications: { jobId, jobTitle, candidateName, appliedAt }
+const applications = [];
+
+// Track offers sent: { jobId, candidateName }
+const offersSent = [];
+
+function getInitials(name) {
+  return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+}
+
+// ── Post Job ─────────────────────────────────────────────
+function postJob() {
+  const title    = (document.getElementById('jobTitle')?.value || '').trim();
+  const dept     = document.getElementById('jobDept')?.value || 'Engineering';
+  const exp      = document.getElementById('jobExp')?.value  || '2-4 yrs';
+  const location = (document.getElementById('jobLocation')?.value || '').trim();
+  const salary   = (document.getElementById('jobSalary')?.value  || '').trim();
+  const skillsRaw= (document.getElementById('jobSkills')?.value  || '').trim();
+
+  if (!title) { showToast('Please enter a job title!','⚠️'); return; }
+
+  const skills = skillsRaw.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);
+  const idx    = postedJobs.length % LOGO_ICONS.length;
+  const id     = 'j' + Date.now();
+
+  postedJobs.push({
+    id, title, company: window._loggedInName || 'Your Company', dept, exp,
+    location: location + ' · On-site',
+    salary: salary ? '₹' + salary + ' LPA' : 'Competitive',
+    skills,
+    match: Math.floor(Math.random()*20+75) + '%',
+    matchClass: 'badge-active',
+    logo: LOGO_ICONS[idx],
+    grad: LOGO_GRADS[idx % LOGO_GRADS.length],
+    postedAt: 'Just now'
+  });
+
+  showToast(`"${title}" posted! Visible to all candidates 🚀`, '🚀');
+  renderCandJobs();
+  // Update active jobs count in recruiter overview
+  const activeJobsEl = document.querySelector('#rec-roverview .metric-value');
+  if (activeJobsEl) activeJobsEl.textContent = postedJobs.length;
+  // Switch recruiter to overview
+  showRecSection('roverview', document.querySelector('#page-recruiter .sidebar-link'));
+}
+
+// ── Render Candidate Jobs Grid ────────────────────────────
+function renderCandJobs(filter) {
+  const grid = document.getElementById('candJobsGrid');
+  if (!grid) return;
+  const q = (filter||'').toLowerCase();
+  const filtered = postedJobs.filter(j =>
+    !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) ||
+    j.skills.some(s=>s.toLowerCase().includes(q))
+  );
+  if (!filtered.length) {
+    grid.innerHTML = '<p style="color:var(--text-muted);padding:20px;">No jobs found.</p>';
+    return;
+  }
+  // Only check applied/offer if candidate is actually logged in
+  const candName = (isLoggedIn && loggedInRole === 'candidate') ? (window._loggedInName || '') : null;
+  grid.innerHTML = filtered.map(job => {
+    const applied = candName && applications.some(a => a.jobId === job.id && a.candidateName === candName);
+    const offerReceived = candName && offersSent.some(o => o.jobId === job.id && o.candidateName === candName);
+    const tagHtml = job.skills.map((s,i)=>`<span class="tag ${TAG_COLORS[i%TAG_COLORS.length]}">${s}</span>`).join('');
+    let actionBtn;
+    if (offerReceived) {
+      actionBtn = `<button class="btn btn-sm" style="background:rgba(52,211,153,.2);color:var(--accent-green);border:1px solid rgba(52,211,153,.3);cursor:default;" disabled>🎉 Offer Received</button>`;
+    } else if (applied) {
+      actionBtn = `<button class="btn btn-sm" style="background:rgba(52,211,153,.2);color:var(--accent-green);border:1px solid rgba(52,211,153,.3);cursor:default;" disabled>✓ Applied</button>`;
+    } else {
+      actionBtn = `<button class="btn btn-primary btn-sm" onclick="applyToJob(this,'${job.id}','${job.title.replace(/'/g,"\\'")}')">Apply</button>`;
+    }
+    return `
+      <div class="job-card">
+        <div class="job-card-header">
+          <div class="job-company-logo" style="background:${job.grad};">${job.logo}</div>
+          <span class="badge ${job.matchClass}">${job.match} Match</span>
+        </div>
+        <h3>${job.title}</h3>
+        <div class="job-meta">${job.company} · ${job.postedAt}</div>
+        <div class="job-location">📍 ${job.location}</div>
+        <div class="job-tags">${tagHtml}</div>
+        <div class="job-footer"><span class="salary">${job.salary}</span>${actionBtn}</div>
+      </div>`;
+  }).join('');
+}
+
+// ── Apply to Job ──────────────────────────────────────────
+function applyToJob(btn, jobId, jobTitle) {
+  // Must be logged in as candidate
+  if (!isLoggedIn || loggedInRole !== 'candidate') {
+    showToast('Please login as a candidate to apply!', '🔐');
+    return;
+  }
+  const name = window._loggedInName || 'Candidate';
+  if (applications.some(a=>a.jobId===jobId && a.candidateName===name)) {
+    showToast('Already applied!','ℹ️'); return;
+  }
+  // Store stable scores at application time (not random on each render)
+  const appEntry = {
+    jobId, jobTitle, candidateName: name,
+    appliedAt: new Date().toLocaleTimeString(),
+    resume:    Math.floor(Math.random()*20+72) + '%',
+    test:      '--',
+    interview: '--',
+    get final() {
+      return this.resume.replace('%','') > 0 ? Math.floor(parseInt(this.resume)+Math.floor(Math.random()*8)) + '%' : '--';
+    }
+  };
+  // compute final once
+  appEntry._final = Math.floor((parseInt(appEntry.resume)+Math.floor(Math.random()*10)+2)) + '%';
+  applications.push(appEntry);
+  showToast(`Applied to "${jobTitle}"! AI screening started 🚀`, '🚀');
+  renderCandJobs();
+  renderRecCandidates();
+  updateRecruiterNotifBadge();
+}
+
+// ── Update recruiter new-application badge ─────────────────
+let _seenAppCount = 0;
+function updateRecruiterNotifBadge() {
+  const newCount = applications.length - _seenAppCount;
+  const badge = document.getElementById('recNewAppBadge');
+  const metricEl = document.getElementById('recTotalApplicants');
+  const labelEl = document.getElementById('recNewAppLabel');
+  if (badge) {
+    badge.textContent = newCount > 0 ? newCount : '';
+    badge.style.display = newCount > 0 ? 'inline-flex' : 'none';
+  }
+  if (metricEl) metricEl.textContent = applications.length;
+  if (labelEl) labelEl.textContent = newCount > 0 ? '+' + newCount + ' new' : applications.length + ' total';
+}
+
+// ── Render Recruiter Candidates Table ─────────────────────
+function renderRecCandidates(filter) {
+  const tbody = document.getElementById('recCandTableBody');
+  const countEl = document.getElementById('recCandCount');
+  if (!tbody) return;
+  // Mark all as seen when recruiter opens candidates tab
+  _seenAppCount = applications.length;
+  updateRecruiterNotifBadge();
+  const q = (filter||'').toLowerCase();
+  const filtered = applications.filter(a =>
+    !q || a.candidateName.toLowerCase().includes(q) || a.jobTitle.toLowerCase().includes(q)
+  );
+  if (countEl) countEl.textContent = filtered.length + ' total';
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No applications yet. Candidates will appear here after they apply.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(app => {
+    const initials = getInitials(app.candidateName);
+    const alreadyOffered = offersSent.some(o=>o.jobId===app.jobId && o.candidateName===app.candidateName);
+    const actionBtn = alreadyOffered
+      ? `<button class="btn btn-sm" style="background:rgba(52,211,153,.2);color:var(--accent-green);border:1px solid rgba(52,211,153,.3);cursor:default;" disabled>✓ Offer Sent</button>`
+      : `<button class="btn btn-primary btn-sm" onclick="sendOfferToCandidate('${app.jobId}','${app.candidateName.replace(/'/g,"\\'")}')">Send Offer</button>`;
+    return `
+      <tr>
+        <td><div class="avatar-cell"><div class="avatar-circle">${initials}</div>
+          <div><div style="font-weight:600;">${app.candidateName}</div>
+          <div style="font-size:.72rem;color:var(--text-muted);">Applied ${app.appliedAt}</div></div>
+        </div></td>
+        <td>${app.jobTitle}</td>
+        <td><strong style="color:var(--accent-green);">${app.resume}</strong></td>
+        <td>${app.test}</td>
+        <td>${app.interview}</td>
+        <td><strong style="color:var(--accent-cyan);">${app._final}</strong></td>
+        <td>${actionBtn}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ── Send Offer (from recruiter to candidate) ───────────────
+function sendOfferToCandidate(jobId, candidateName) {
+  if (offersSent.some(o=>o.jobId===jobId && o.candidateName===candidateName)) return;
+  offersSent.push({ jobId, candidateName });
+  showToast(`Offer sent to ${candidateName}! 📬`, '📬');
+  renderRecCandidates();
+  renderCandJobs();
+}
+
+// ── Legacy sendOffer (rankings table) ────────────────────
+function sendOffer(btn) {
+  btn.textContent='✓ Sent'; btn.disabled=true;
+  btn.style.cssText='background:rgba(52,211,153,.2);color:var(--accent-green);border:1px solid rgba(52,211,153,.3);cursor:default;font-size:.82rem;padding:8px 16px;border-radius:8px;';
+  showToast('Offer letter sent! Awaiting acceptance.','📬');
+}
+// ── View Candidate Modal ──────────────────────────────────
+function viewCandidate(name, initials, grad, role, status, resume, test, interview, overall) {
+  document.getElementById('cvmAvatar').textContent = initials;
+  const bg = grad.startsWith('var(') ? 'linear-gradient(135deg,#38bdf8,#6366f1)' : grad;
+  document.getElementById('cvmAvatar').style.background = bg;
+  document.getElementById('cvmName').textContent = name;
+  document.getElementById('cvmRole').textContent = '📋 Applied for: ' + role;
+  const sb = document.getElementById('cvmStatus');
+  sb.textContent = status;
+  sb.className = 'badge ' + (status==='Shortlisted'?'badge-passed':status==='Review'?'badge-review':'badge-pending');
+  document.getElementById('cvmResume').textContent = resume > 0 ? resume + '%' : '--';
+  document.getElementById('cvmTest').textContent = test > 0 ? test + '%' : '--';
+  document.getElementById('cvmInterview').textContent = interview > 0 ? interview + '%' : '--';
+  document.getElementById('cvmOverall').textContent = overall > 0 ? overall + '%' : '--';
+  document.getElementById('cvmResumeBar').style.width = '0%';
+  document.getElementById('cvmTestBar').style.width = '0%';
+  document.getElementById('cvmInterviewBar').style.width = '0%';
+  const modal = document.getElementById('candidateViewModal');
+  modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;';
+  document.body.appendChild(modal);
+  setTimeout(() => {
+    document.getElementById('cvmResumeBar').style.width = resume + '%';
+    document.getElementById('cvmTestBar').style.width = test + '%';
+    document.getElementById('cvmInterviewBar').style.width = (interview > 0 ? interview : 0) + '%';
+  }, 80);
+}
+
+// ── Remind Modal ──────────────────────────────────────────
+function openRemind(candidateName) {
+  document.getElementById('remindCandName').textContent = candidateName;
+  document.getElementById('remindMsg').value = '';
+  document.querySelectorAll('input[name="remindType"]').forEach(r => r.checked = false);
+  const modal = document.getElementById('remindModal');
+  modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;';
+  document.body.appendChild(modal);
+}
+
+function sendReminder() {
+  const name = document.getElementById('remindCandName').textContent;
+  const type = document.querySelector('input[name="remindType"]:checked');
+  if (!type) { showToast('Please select Skill Test or Interview!', '⚠️'); return; }
+  const msg = document.getElementById('remindMsg').value.trim();
+  document.getElementById('remindModal').style.display = 'none';
+  showToast(`Reminder sent to ${name} for ${type.value}! 🔔`, '🔔');
+}
+
+// ── Feedback Modal ────────────────────────────────────────
+const FEEDBACK_POSITIVE = {
+  'Shortlisted': [
+    'Demonstrated strong technical skills across all evaluation rounds with consistent high scores.',
+    'Excellent communication and problem-solving ability noted during the interview phase.',
+    'Resume matched the job requirements very well with relevant experience and skills.'
+  ],
+  'Review': [
+    'Showed good potential in the skill test and interview stages.',
+    'Candidate exhibits solid foundational knowledge and a willingness to learn.',
+    'Performance was above average in most areas and shows promise for the role.'
+  ],
+  'Pending': [
+    'Resume indicates relevant educational background for the position.',
+    'Early-stage candidate who has not yet completed all evaluation steps.',
+    'Skills listed align partially with the job requirements.'
+  ]
+};
+
+const FEEDBACK_NEGATIVE = {
+  'Shortlisted': [
+    'Minor gaps in advanced system design concepts — recommended to review before onboarding.',
+    'Could improve on verbal clarity in technical explanations during interviews.',
+    'Some niche required skills are missing but can be addressed with training.'
+  ],
+  'Review': [
+    'Skill test score indicates room for improvement in core technical areas.',
+    'Interview responses lacked depth in certain domain-specific questions.',
+    'Needs to strengthen practical project experience to be fully job-ready.'
+  ],
+  'Pending': [
+    'Has not yet completed the skill test — unable to assess technical proficiency fully.',
+    'Resume shows limited hands-on project experience in the required tech stack.',
+    'Suggest completing all pending evaluation stages before a final decision.'
+  ]
+};
+
+function openFeedback(name, role, overall, status) {
+  document.getElementById('fbSubtitle').textContent = `${name}  ·  ${role}  ·  Overall: ${overall}%`;
+  const posArr = FEEDBACK_POSITIVE[status] || FEEDBACK_POSITIVE['Review'];
+  const negArr = FEEDBACK_NEGATIVE[status] || FEEDBACK_NEGATIVE['Review'];
+  const idx = overall > 85 ? 0 : overall > 75 ? 1 : 2;
+  document.getElementById('fbPositiveText').textContent = posArr[idx];
+  document.getElementById('fbNegativeText').textContent = negArr[idx];
+  const modal = document.getElementById('feedbackModal');
+  modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;';
+  document.body.appendChild(modal);
+}
+
+// ── Contact form ─────────────────────────────────────────
+function submitContact(e) {
+  e.preventDefault();
+  showToast('Feedback submitted!','✅');
+}
+</script>
+
+<!-- ── Proctoring Violation Modal ─────────────────────── -->
+<div id="violationModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(248,113,113,0.4);border-radius:20px;padding:36px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+    <div style="font-size:3rem;margin-bottom:14px;" id="violationIcon">⚠️</div>
+    <h3 style="color:#f87171;margin-bottom:10px;" id="violationTitle">Violation Detected</h3>
+    <p id="violationMsg" style="font-size:.9rem;margin-bottom:6px;color:#94a3b8;"></p>
+    <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:8px;padding:10px;margin:14px 0;">
+      <span style="font-size:.8rem;color:#f87171;font-weight:700;">Warnings: <span id="violationCount">0</span> / 3</span>
+    </div>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:20px;">Please maintain eye contact with the screen and stay in frame.</p>
+    <button onclick="dismissViolation()" style="width:100%;padding:13px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;">Understood — Continue</button>
+  </div>
+</div>
+
+<!-- ── Test Violation Modal ───────────────────────────── -->
+<div id="testViolationModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(248,113,113,0.4);border-radius:20px;padding:36px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+    <div style="font-size:3rem;margin-bottom:14px;" id="testViolationIcon">⚠️</div>
+    <h3 style="color:#f87171;margin-bottom:10px;" id="testViolationTitle">Violation Detected</h3>
+    <p id="testViolationMsg" style="font-size:.9rem;margin-bottom:6px;color:#94a3b8;"></p>
+    <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:8px;padding:10px;margin:14px 0;">
+      <span style="font-size:.8rem;color:#f87171;font-weight:700;">Warnings: <span id="testViolationCountModal">0</span> / 3</span>
+    </div>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:20px;">Please maintain eye contact with the screen and stay in frame.</p>
+    <button onclick="dismissTestViolation()" style="width:100%;padding:13px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;">Understood — Continue</button>
+  </div>
+</div>
+
+<!-- ── Test Terminated Modal ─────────────────────────── -->
+<div id="testTerminatedModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(248,113,113,0.5);border-radius:20px;padding:44px;max-width:440px;width:90%;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.7);">
+    <div style="font-size:3.5rem;margin-bottom:16px;">🚫</div>
+    <h2 style="color:#f87171;margin-bottom:12px;">Test Terminated</h2>
+    <p style="color:#94a3b8;margin-bottom:8px;">You have exceeded the maximum number of proctoring violations.</p>
+    <p style="font-size:.85rem;color:#475569;margin-bottom:24px;">Your session has been flagged and the recruiter will be notified.</p>
+    <div style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);border-radius:10px;padding:14px;margin-bottom:24px;">
+      <span style="font-size:.82rem;color:#f87171;font-weight:700;">3 / 3 Violations Recorded</span>
+    </div>
+    <button onclick="closeTerminatedTest()" style="width:100%;padding:13px;background:transparent;color:#f1f5f9;border:1px solid rgba(255,255,255,0.1);border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;">Close Test</button>
+  </div>
+</div>
+
+<!-- ── Interview Proctoring Violation Modal ───────────── -->
+<div id="terminatedModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+  <div style="background:#111827;border:1px solid rgba(248,113,113,0.5);border-radius:20px;padding:44px;max-width:440px;width:90%;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.7);">
+    <div style="font-size:3.5rem;margin-bottom:16px;">🚫</div>
+    <h2 style="color:#f87171;margin-bottom:12px;">Interview Terminated</h2>
+    <p style="color:#94a3b8;margin-bottom:8px;">You have exceeded the maximum number of proctoring violations.</p>
+    <p style="font-size:.85rem;color:#475569;margin-bottom:24px;">Your session has been flagged and the recruiter will be notified.</p>
+    <div style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);border-radius:10px;padding:14px;margin-bottom:24px;">
+      <span style="font-size:.82rem;color:#f87171;font-weight:700;">3 / 3 Violations Recorded</span>
+    </div>
+    <button onclick="document.getElementById('terminatedModal').style.display='none';document.getElementById('liveInterview').style.display='none';" style="width:100%;padding:13px;background:transparent;color:#f1f5f9;border:1px solid rgba(255,255,255,0.1);border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;">Close Interview</button>
+  </div>
+</div>
+
+<script>
+// ── Proctoring System ─────────────────────────────────────────────────────────
+let violationCount = 0;
+let interviewActive = false;
+let interviewStartTime = 0;
+let proctoringStream = null;
+let faceDetectionInterval = null;
+let tabSwitchListenerAdded = false;
+let lastNoFaceTime = 0;
+let lastHeadShakeTime = 0;
+let prevNoseX = null;
+let shakeHistory = [];
+
+async function startInterviewWithPermissions() {
+  // If already active, don't restart
+  if (interviewActive) return;
+  // Make sure the interview section is visible
+  const section = document.getElementById('cand-interview');
+  if (section) section.style.display = 'block';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    proctoringStream = stream;
+    const video = document.getElementById('candidateVideo');
+    video.srcObject = stream;
+    video.style.display = 'block';
+    const placeholder = document.getElementById('camPlaceholder');
+    if (placeholder) placeholder.style.display = 'none';
+    document.getElementById('liveInterview').style.display = 'block';
+    showToast('Camera & Mic granted. Interview started!', '🎙️');
+    // Reset proctoring state
+    violationCount = 0;
+    window._lastMultiFaceTime = 0;
+    lastNoFaceTime = 0;
+    lastHeadShakeTime = 0;
+    prevNoseX = null;
+    shakeHistory = [];
+    document.querySelectorAll('#violationCount').forEach(el => el.textContent = '0');
+    // Reset interview timer
+    intSec = 0;
+    if (intInterval) { clearInterval(intInterval); intInterval = null; }
+    // Reset and show first interview question
+    interviewQIndex = 0;
+    const startQ = INTERVIEW_QUESTIONS[0];
+    const qEl = document.getElementById('intQText');
+    const cEl = document.getElementById('intQCategory');
+    if (qEl) qEl.textContent = startQ.q;
+    if (cEl) cEl.textContent = startQ.category;
+    startIntTimer();
+    interviewActive = true;
+    interviewStartTime = Date.now();
+    loadFaceAPIAndStart();
+    addTabSwitchListener();
+    // Auto-start speech recognition
+    setTimeout(startSpeechRecognition, 500);
+  } catch (err) {
+    alert('⚠️ Camera and microphone access is required to start the interview.\n\nPlease allow access in your browser and try again.');
+  }
+}
+
+function loadFaceAPIAndStart() {
+  if (window.faceapi) { startFaceDetection(); return; }
+
+  function loadScript(src, cb, err) {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = cb;
+    s.onerror = err;
+    document.head.appendChild(s);
+  }
+
+  async function initModels() {
+    try {
+      const MODEL_URL = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights';
+      await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+      await faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL);
+      startFaceDetection();
+    } catch(e) {
+      startFaceDetectionBasic();
+    }
+  }
+
+  // Try primary CDN first, fallback to unpkg
+  loadScript(
+    'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js',
+    initModels,
+    () => loadScript(
+      'https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js',
+      initModels,
+      () => startFaceDetectionBasic()
+    )
+  );
+}
+
+function startFaceDetection() {
+  const video = document.getElementById('candidateVideo');
+  let noFaceConsecutive = 0;
+
+  faceDetectionInterval = setInterval(async () => {
+    if (!interviewActive || !window.faceapi) return;
+    try {
+      const allDetections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 }))
+        .withFaceLandmarks(true);
+
+      // Multiple faces detected
+      if (allDetections && allDetections.length > 1) {
+        triggerViolation('👥', 'Another Person Detected', 'Multiple faces detected in your camera feed. Only you should be visible during the interview. Please ensure you are alone.');
+        return;
+      }
+
+      const detection = allDetections && allDetections.length === 1 ? allDetections[0] : null;
+
+      if (!detection) {
+        noFaceConsecutive++;
+        if (noFaceConsecutive >= 3) {
+          const now = Date.now();
+          if (now - lastNoFaceTime > 8000) {
+            lastNoFaceTime = now;
+            noFaceConsecutive = 0;
+            triggerViolation('👁️', 'No Eye Contact Detected', 'You looked away from the screen. Please maintain eye contact during the interview.');
+          }
+        }
+      } else {
+        noFaceConsecutive = 0;
+        const landmarks = detection.landmarks;
+        const nose = landmarks.getNose();
+        if (nose && nose[3]) {
+          const currentX = nose[3].x;
+          if (prevNoseX !== null) {
+            const delta = currentX - prevNoseX;
+            const now = Date.now();
+            shakeHistory.push({ delta, time: now });
+            shakeHistory = shakeHistory.filter(h => now - h.time < 1500);
+            const lefts = shakeHistory.filter(h => h.delta < -15).length;
+            const rights = shakeHistory.filter(h => h.delta > 15).length;
+            if (lefts >= 2 && rights >= 2 && now - lastHeadShakeTime > 8000) {
+              lastHeadShakeTime = now;
+              shakeHistory = [];
+              triggerViolation('🙅', 'Head Shake Detected', 'Repeated head movement detected. Please face the screen and remain still during the interview.');
+            }
+          }
+          prevNoseX = currentX;
+        }
+      }
+    } catch(e) {}
+  }, 1000);
+}
+
+// ── Canvas zone-based multi-face detection (fallback) ─────
+function startFaceDetectionBasic() {
+  showToast('Proctoring active — AI monitoring enabled', '👁️');
+
+  const video = document.getElementById('candidateVideo');
+  const canvas = document.createElement('canvas');
+  // Higher resolution for better zone accuracy
+  canvas.width = 320; canvas.height = 240;
+  const ctx = canvas.getContext('2d');
+  let noFaceFrames = 0;
+  let multiFaceFrames = 0;
+
+  // Returns skin pixel ratio for a rectangular region of imageData
+  function skinRatioInRegion(data, imgW, x0, y0, w, h) {
+    let skin = 0, total = 0;
+    for (let row = y0; row < y0 + h; row++) {
+      for (let col = x0; col < x0 + w; col++) {
+        const idx = (row * imgW + col) * 4;
+        const r = data[idx], g = data[idx+1], b = data[idx+2];
+        const isSkin = (
+          r > 60 && g > 30 && b > 15 &&
+          r > b &&
+          Math.abs(r - g) > 8 &&
+          r > g &&
+          (r - Math.min(g,b)) > 15
+        );
+        if (isSkin) skin++;
+        total++;
+      }
+    }
+    return total > 0 ? skin / total : 0;
+  }
+
+  faceDetectionInterval = setInterval(() => {
+    if (!interviewActive) return;
+    try {
+      ctx.drawImage(video, 0, 0, 320, 240);
+      const data = ctx.getImageData(0, 0, 320, 240).data;
+
+      // Divide frame into a 3×2 grid of zones (each ~106×120px)
+      const zoneW = 106, zoneH = 120;
+      const cols = 3, rows = 2;
+      let activeFaceZones = 0;
+
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const x0 = col * zoneW;
+          const y0 = row * zoneH;
+          const ratio = skinRatioInRegion(data, 320, x0, y0, zoneW, zoneH);
+          if (ratio > 0.06) activeFaceZones++;
+        }
+      }
+
+      // Overall skin (for "no face" check)
+      let totalSkin = 0, totalPx = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        if (r > 60 && g > 30 && b > 15 && r > b && Math.abs(r-g) > 8 && r > g && (r - Math.min(g,b)) > 15) totalSkin++;
+        totalPx++;
+      }
+      const overallSkinRatio = totalSkin / totalPx;
+      const facePresent = overallSkinRatio > 0.08;
+
+      if (!facePresent) {
+        noFaceFrames++;
+        multiFaceFrames = 0;
+        if (noFaceFrames >= 10) {
+          const now = Date.now();
+          if (now - lastNoFaceTime > 12000) {
+            lastNoFaceTime = now;
+            noFaceFrames = 0;
+            triggerViolation('👁️', 'No Face Detected', 'Your face is not visible. Please stay in front of the camera during the interview.');
+          }
+        }
+      } else {
+        noFaceFrames = 0;
+        const faceY = 10, faceH = 100;
+        const halfW = 160;
+        const leftRatio  = skinRatioInRegion(data, 320, 0,     faceY, halfW, faceH);
+        const rightRatio = skinRatioInRegion(data, 320, halfW, faceY, halfW, faceH);
+        // Must be detected in 3 consecutive frames before triggering
+        if (leftRatio > 0.05 && rightRatio > 0.05) {
+          multiFaceFrames++;
+          if (multiFaceFrames >= 2) {
+            multiFaceFrames = 0;
+            triggerViolation('👥', 'Another Person Detected', 'Multiple faces detected in your camera feed. Only you should be visible during the interview. Please ensure you are alone.');
+          }
+        } else {
+          multiFaceFrames = 0;
+        }
+      }
+    } catch(e) {}
+  }, 1000);
+}
+
+function addTabSwitchListener() {
+  if (tabSwitchListenerAdded) return;
+  tabSwitchListenerAdded = true;
+  document.addEventListener('visibilitychange', () => {
+    if (!interviewActive) return;
+    // 5 second grace period — avoids mic/cam permission popup triggering tab switch
+    if (document.hidden && Date.now() - interviewStartTime > 5000) {
+      triggerViolation('🔀', 'Tab Switch Detected', 'You switched to another tab or window. Please stay on the interview tab at all times.');
+    }
+  });
+}
+
+function triggerViolation(icon, title, msg) {
+  if (!interviewActive) return;
+  // If violation modal already visible, just update content without re-counting
+  const vm = document.getElementById('violationModal');
+  if (vm.style.display === 'flex') {
+    document.getElementById('violationIcon').textContent = icon;
+    document.getElementById('violationTitle').textContent = title;
+    document.getElementById('violationMsg').textContent = msg;
+    return;
+  }
+
+  violationCount++;
+  document.getElementById('violationIcon').textContent = icon;
+  document.getElementById('violationTitle').textContent = title;
+  document.getElementById('violationMsg').textContent = msg;
+  document.querySelectorAll('#violationCount').forEach(el => el.textContent = violationCount);
+
+  if (violationCount >= 3) {
+    interviewActive = false;
+    stopProctoring();
+    vm.style.display = 'none';
+    const tm = document.getElementById('terminatedModal');
+    tm.style.display = 'flex';
+  } else {
+    vm.style.display = 'flex';
+  }
+}
+
+function dismissViolation() {
+  document.getElementById('violationModal').style.display = 'none';
+}
+
+function stopProctoring() {
+  if (faceDetectionInterval) { clearInterval(faceDetectionInterval); faceDetectionInterval = null; }
+  if (proctoringStream) { proctoringStream.getTracks().forEach(t => t.stop()); proctoringStream = null; }
+  if (typeof intInterval !== 'undefined' && intInterval) { clearInterval(intInterval); }
+}
+
+// ── Test Proctoring System ────────────────────────────────
+let testViolationCount = 0;
+let testActive = false;
+let testStartTime = 0;
+let testFaceInterval = null;
+let testTabListenerAdded = false;
+let testLastNoFaceTime = 0;
+
+function startTestProctoring(stream) {
+  testViolationCount = 0;
+  testActive = true;
+  testStartTime = Date.now();
+  document.querySelectorAll('#testViolationCount,#testViolationCountModal').forEach(el => el.textContent = '0');
+  const badge = document.getElementById('testViolationBadge');
+  if (badge) badge.style.display = 'none';
+
+  // Show video in proctoring feed
+  const video = document.getElementById('testProctoringVideo');
+  const placeholder = document.getElementById('testCamPlaceholder');
+  const recDot = document.getElementById('testProctoringStatus');
+  if (video) { video.srcObject = stream; video.style.display = 'block'; }
+  if (placeholder) placeholder.style.display = 'none';
+  if (recDot) recDot.style.display = 'block';
+
+  // Canvas for face detection
+  const canvas = document.createElement('canvas');
+  canvas.width = 320; canvas.height = 240;
+  const ctx = canvas.getContext('2d');
+  let noFaceFrames = 0;
+  let multiFaceFrames = 0;
+
+  function skinRatioInRegion(data, imgW, x0, y0, w, h) {
+    let skin = 0, total = 0;
+    for (let row = y0; row < y0 + h; row++) {
+      for (let col = x0; col < x0 + w; col++) {
+        const idx = (row * imgW + col) * 4;
+        const r = data[idx], g = data[idx+1], b = data[idx+2];
+        const isSkin = r > 60 && g > 30 && b > 15 && r > b && Math.abs(r-g) > 8 && r > g && (r - Math.min(g,b)) > 15;
+        if (isSkin) skin++;
+        total++;
+      }
+    }
+    return total > 0 ? skin / total : 0;
+  }
+
+  testFaceInterval = setInterval(() => {
+    if (!testActive || !video) return;
+    try {
+      ctx.drawImage(video, 0, 0, 320, 240);
+      const data = ctx.getImageData(0, 0, 320, 240).data;
+
+      let totalSkin = 0, totalPx = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        if (r > 60 && g > 30 && b > 15 && r > b && Math.abs(r-g) > 8 && r > g && (r - Math.min(g,b)) > 15) totalSkin++;
+        totalPx++;
+      }
+      const overallSkin = totalSkin / totalPx;
+      const facePresent = overallSkin > 0.08;
+
+      if (!facePresent) {
+        noFaceFrames++;
+        multiFaceFrames = 0;
+        if (noFaceFrames >= 10) {
+          const now = Date.now();
+          if (now - testLastNoFaceTime > 12000) {
+            testLastNoFaceTime = now;
+            noFaceFrames = 0;
+            triggerTestViolation('👁️', 'No Face Detected', 'Your face is not visible. Please stay in front of the camera during the test.');
+          }
+        }
+      } else {
+        noFaceFrames = 0;
+        const leftRatio  = skinRatioInRegion(data, 320, 0,   10, 160, 100);
+        const rightRatio = skinRatioInRegion(data, 320, 160, 10, 160, 100);
+        // Must be detected in 3 consecutive frames before triggering
+        if (leftRatio > 0.05 && rightRatio > 0.05) {
+          multiFaceFrames++;
+          if (multiFaceFrames >= 2) {
+            multiFaceFrames = 0;
+            triggerTestViolation('👥', 'Another Person Detected', 'Multiple faces detected. Only you should be visible during the test. Please ensure you are alone.');
+          }
+        } else {
+          multiFaceFrames = 0;
+        }
+      }
+    } catch(e) {}
+  }, 1000);
+
+  // Tab switch listener
+  if (!testTabListenerAdded) {
+    testTabListenerAdded = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!testActive) return;
+      if (document.hidden && Date.now() - testStartTime > 5000) {
+        triggerTestViolation('🔀', 'Tab Switch Detected', 'You switched to another tab or window. Please stay on the test tab at all times.');
+      }
+    });
+  }
+}
+
+function triggerTestViolation(icon, title, msg) {
+  if (!testActive) return;
+  const vm = document.getElementById('testViolationModal');
+  if (vm.style.display === 'flex') {
+    document.getElementById('testViolationIcon').textContent = icon;
+    document.getElementById('testViolationTitle').textContent = title;
+    document.getElementById('testViolationMsg').textContent = msg;
+    return;
+  }
+  testViolationCount++;
+  document.getElementById('testViolationIcon').textContent = icon;
+  document.getElementById('testViolationTitle').textContent = title;
+  document.getElementById('testViolationMsg').textContent = msg;
+  document.querySelectorAll('#testViolationCount,#testViolationCountModal').forEach(el => el.textContent = testViolationCount);
+  const badge = document.getElementById('testViolationBadge');
+  if (badge) badge.style.display = 'inline-flex';
+
+  if (testViolationCount >= 3) {
+    testActive = false;
+    stopTestProctoring();
+    vm.style.display = 'none';
+    document.getElementById('testTerminatedModal').style.display = 'flex';
+  } else {
+    vm.style.display = 'flex';
+  }
+}
+
+function dismissTestViolation() {
+  document.getElementById('testViolationModal').style.display = 'none';
+}
+
+function stopTestProctoring() {
+  testActive = false;
+  if (testFaceInterval) { clearInterval(testFaceInterval); testFaceInterval = null; }
+  if (window._skillTestStream) { window._skillTestStream.getTracks().forEach(t => t.stop()); window._skillTestStream = null; }
+  const recDot = document.getElementById('testProctoringStatus');
+  if (recDot) recDot.style.display = 'none';
+}
+
+function closeTerminatedTest() {
+  document.getElementById('testTerminatedModal').style.display = 'none';
+  document.getElementById('testListing').style.display = 'block';
+  document.getElementById('liveTestCard').style.display = 'none';
+  stopTestProctoring();
+}
+</script>
+</html>
